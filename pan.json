@@ -2,19 +2,19 @@
   "date": "2026-12-22",
   "matches": [
     {
-      "asian_away": "0.87",
-      "asian_home": "1.05",
+      "asian_away": "0.88",
+      "asian_home": "1.02",
       "asian_line": "主让1.25球",
       "asian_trend": "降盘上盘高水",
-      "euro_a": "6.88",
-      "euro_d": "4.64",
-      "euro_h": "1.49",
+      "euro_a": "7.39",
+      "euro_d": "4.84",
+      "euro_h": "1.44",
       "euro_trend": "主胜↑客胜↓防冷",
       "match": "周二001",
       "ou_line": "3球",
-      "ou_over": "1.03",
+      "ou_over": "1.02",
       "ou_trend": "升盘至3球大球高水",
-      "ou_under": "0.86",
+      "ou_under": "0.87",
       "teams": "布拉加 vs 维塞乌"
     },
     {
@@ -34,22 +34,22 @@
       "teams": "国际米兰 vs 拉齐奥"
     },
     {
-      "asian_away": "1.06",
-      "asian_home": "0.84",
+      "asian_away": "0.95",
+      "asian_home": "0.93",
       "asian_line": "主让2球",
-      "asian_trend": "盘口未变上盘水位降",
-      "euro_a": "14.60",
-      "euro_d": "8.55",
-      "euro_h": "1.18",
-      "euro_trend": "主胜微升客胜↓",
+      "asian_trend": "盘口未变上盘水位升",
+      "euro_a": "12.83",
+      "euro_d": "7.97",
+      "euro_h": "1.20",
+      "euro_trend": "主胜↑平局微降",
       "match": "周二003",
       "ou_line": "3.5球",
-      "ou_over": "0.92",
-      "ou_trend": "大球微降水",
-      "ou_under": "0.95",
+      "ou_over": "1.02",
+      "ou_trend": "大球升水小球降水",
+      "ou_under": "0.86",
       "teams": "里斯本竞技 vs 埃斯托里尔"
     }
   ],
-  "source": "1xBet欧赔（001/003 OddsPlot 20:29复核无变化；002为20:14值，本轮未查到同源新值）· Pinnacle亚盘/大小球（20:00快照，001/003线位本轮复核未变）· 伟德BetVictor（002亚盘，18:15核）；亚盘/大小球为水位",
-  "updated": "20:32"
+  "source": "Pinnacle欧赔/亚盘/大小球（001/003，20:44复核）· 002为此前值（欧赔20:14、亚盘伟德BetVictor18:15核，本轮未查到同源新值）；亚盘/大小球为水位",
+  "updated": "20:45"
 }
