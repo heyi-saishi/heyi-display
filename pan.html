@@ -15,7 +15,7 @@ button{background:#d4af37;border:0;padding:10px 22px;border-radius:8px;font-weig
 <div id="foreign" class="match">加载中…</div>
 <div class="pool">🇨🇳 竞彩官方赔率（实时 · 与今日首次打开对比）</div>
 <div id="list">加载中…</div>
-<div class="note">国内数据：中国体育彩票竞彩官方接口，30秒自动刷新<br>国外盘口：欧赔/亚盘权威机构汇总，每日推荐发布时更新<br>模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。</div>
+<div class="note">国内数据：中国体育彩票竞彩官方接口，30秒自动刷新<br>国外盘口：欧赔/亚盘权威机构汇总，自动更新（页面每60秒拉取最新）<br>模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。</div>
 <script>
 const API=['https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad',
 'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad'];
@@ -42,8 +42,9 @@ async function load(){
  localStorage.setItem('panSnap',JSON.stringify(snap));
  document.getElementById('list').innerHTML=h||'暂无在售场次';
 }
-fetch('pan.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{
- document.getElementById('foreign').innerHTML=(j&&j.html)?j.html:'国外盘口汇总 18:00 前随推荐一同更新，敬请期待。';
-}).catch(()=>{document.getElementById('foreign').textContent='国外盘口汇总 18:00 前更新。'});
+function loadForeign(){fetch('pan.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{
+ document.getElementById('foreign').innerHTML=(j&&j.html)?j.html:'国外盘口汇总更新中，敬请期待。';
+}).catch(()=>{})}
+loadForeign();setInterval(loadForeign,60000);
 load();setInterval(load,30000);
 </script></body></html>
