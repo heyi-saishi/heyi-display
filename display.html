@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>禾一赛事 · 竞彩实时显示屏</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#04150f">
+<style>body{margin:0;background:#04150f url(dragon-bg.jpg) center top/cover fixed;color:#e8f5ee;font-family:sans-serif;padding:12px 12px 170px}
+h1{color:#d4af37;text-align:center;font-size:22px;margin:8px}
+.qr{text-align:center}.qr img{width:170px;border-radius:10px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;text-align:center;padding:10px;border:1px solid #1d6a45;border-radius:10px;cursor:pointer}
+.tab.on{background:#d4af37;color:#04150f;font-weight:bold}
+.match{background:rgba(10,42,30,.82);backdrop-filter:blur(2px);border:1px solid #14532d;border-radius:12px;padding:12px;margin:12px 0}
+.teams{font-size:17px;font-weight:bold}.meta{color:#9fc5ae;font-size:13px;margin:4px 0}
+.odds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.odd{flex:1 1 28%;background:#062018;border:1px solid #1d6a45;border-radius:8px;padding:7px 2px;text-align:center;cursor:pointer;font-size:13px}
+.odd.sel{background:#d4af37;color:#04150f;font-weight:bold}.odd b{display:block;color:#00e68c;font-size:16px}.odd.sel b{color:#04150f}
+.pool{color:#d4af37;font-size:14px;margin-top:10px}
+.score{font-size:20px;color:#00e68c;font-weight:bold}
+#slip{position:fixed;left:0;right:0;bottom:0;background:#062018;border-top:2px solid #d4af37;padding:12px;font-size:15px;z-index:9}
+#slip input{width:64px;padding:6px;border-radius:6px;border:1px solid #1d6a45;background:#04150f;color:#fff}
+button{background:#d4af37;border:0;padding:8px 14px;border-radius:8px;font-weight:bold}
+.rec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:6px 0 12px;border-radius:10px;overflow:hidden}.rec-table th,.rec-table td{padding:7px 8px;border-bottom:1px solid #14532d;text-align:left}.rec-table th{background:linear-gradient(180deg,#0d3b28,#062018);color:#d4af37}.rec-table tr:nth-child(even) td{background:rgba(255,255,255,.03)}.rec-table td.pick{color:#00e68c;font-weight:bold}.note{color:#9fc5ae;font-size:12px;text-align:center;margin-top:16px}.rec-table td{word-break:break-word}#sel{max-height:72px;overflow:auto}#slip{padding-bottom:calc(12px + env(safe-area-inset-bottom))}@media(max-width:380px){.odd{flex-basis:30%;font-size:12px}.teams{font-size:15px}h1{font-size:19px}}</style></head><body>
+<h1>☯ 禾一赛事 · 实时显示屏 ☯</h1><div style="text-align:center;color:#c9a94e;font-size:13px;letter-spacing:3px;margin:-2px 0 6px">道法自然 · 顺势而为 · 阴阳平衡</div>
+<div id="countdown" style="text-align:center;color:#ffcf4d;font-size:16px;font-weight:bold;margin:6px"></div>
+<div id="addHome" style="display:none;background:linear-gradient(180deg,rgba(212,175,55,.22),rgba(10,42,30,.9));border:1px solid #d4af37;border-radius:12px;padding:10px 12px;margin:10px 0;position:relative">
+<button id="addHomeX" aria-label="关闭" style="position:absolute;right:6px;top:6px;padding:2px 9px;border-radius:50%">✕</button>
+<div style="color:#ffcf4d;font-weight:bold;font-size:15px">📌 把显示屏放到手机桌面</div>
+<div id="addHomeTip" style="font-size:13px;line-height:1.6;margin:4px 26px 8px 0">以后点桌面图标直达，不用再找链接。</div>
+<button id="addHomeBtn" style="padding:9px 20px;font-size:14px">添加到桌面</button>
+<button id="shareBtn" style="padding:9px 20px;font-size:14px;margin-left:8px">分享给朋友</button>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('addHome'),tip=document.getElementById('addHomeTip'),btn=document.getElementById('addHomeBtn');
+var ua=navigator.userAgent,inWx=/MicroMessenger/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua);
+var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var snoozed=0;try{snoozed=+localStorage.getItem('heyiAddHomeSnooze')||0}catch(e){}
+if(standalone||Date.now()<snoozed)return;
+bar.style.display='block';
+if(inWx){tip.textContent='微信里点右上角「···」→「在浏览器打开」，再按浏览器菜单「添加到主屏幕」，以后点桌面图标直达。';btn.textContent='复制显示屏链接'}
+else if(isIOS){tip.textContent='点浏览器底部「分享」→「添加到主屏幕」，以后点桌面图标直达，不用再找链接。';btn.textContent='知道了'}
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!inWx&&!isIOS)btn.textContent='一键添加到桌面'});
+btn.onclick=function(){
+ if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null});return}
+ if(inWx){copyLink('链接已复制，去浏览器打开后添加到主屏幕');return}
+ snooze();bar.style.display='none';
+};
+function snooze(){try{localStorage.setItem('heyiAddHomeSnooze',String(Date.now()+7*864e5))}catch(e){}}
+document.getElementById('addHomeX').onclick=function(){snooze();bar.style.display='none'};
+function copyLink(msg){var url=location.origin+location.pathname;
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert(msg+'：'+url)}).catch(function(){alert(url)});
+ else alert(url)}
+document.getElementById('shareBtn').onclick=function(){
+ var data={title:'禾一赛事 · 实时显示屏',text:'禾一赛事实时显示屏：今日推荐、实时赔率、盘口水位、开奖结果。道法自然 · 顺势而为',url:location.origin+location.pathname};
+ if(navigator.share)navigator.share(data).catch(function(){});
+ else copyLink('链接已复制，可粘贴发给朋友');
+};
+})();
+</script>
+<div id="recommend" style="background:rgba(10,42,30,.85);border:1px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0">
+<div style="color:#d4af37;font-weight:bold;font-size:16px">🎯 今日推荐</div>
+<div id="rec-body" style="margin-top:6px;line-height:1.6">推荐情报 18:00 前发布，敬请期待。回复公众号「今日」也可查看。</div></div>
+<script>
+function tickCd(){const n=new Date(),day=n.getDay(),closeH=(day===0||day===6)?23:22;const c=new Date(n);c.setHours(closeH,0,0,0);let d=c-n;const el=document.getElementById('countdown');
+if(d<=0){el.textContent='⏰ 今日已停售，明日场次请看公众号「今日」';return}
+if(n.getHours()<9){el.textContent='⏰ 今日09:00开售 · 距停售（'+closeH+':00）还有 '+Math.floor(d/36e5)+'小时'+Math.floor(d%36e5/6e4)+'分';return}
+const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),sec=Math.floor(d%6e4/1e3);
+el.textContent='⏰ 距今日停售（'+closeH+':00）还有 '+h+'小时'+m+'分'+sec+'秒 · 选好方案请到店';}
+tickCd();setInterval(tickCd,1000);
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+fetch('recommend.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{const el=document.getElementById('rec-body');if(!j)return;
+if(j.date&&j.date!==todayStr()){el.innerHTML='今日推荐情报发布中，敬请期待。回复公众号「今日」也可查看。';return}
+if(j.matches){let h='<div class="meta">'+esc(j.date)+' 今日推荐（'+esc(j.updated||'')+'核）</div>';
+for(const m of j.matches){h+='<div style="font-weight:bold;margin-top:10px">'+esc(m.match)+' '+esc(m.teams)+' <span style="color:#9fc5ae;font-weight:normal">'+esc(m.time)+'</span></div><table class="rec-table"><tr><th>玩法</th><th>推荐</th><th>信心</th></tr>';
+for(const p of m.plays)h+='<tr><td>'+esc(p[0])+'</td><td class="pick">'+esc(p[1])+'</td><td>'+esc(p[2]||'-')+'</td></tr>';
+h+='</table>'}
+if(j.combos){h+='<table class="rec-table"><tr><th>串关组合</th><th>选择</th><th>总赔率</th></tr>';
+for(const c of j.combos)h+='<tr><td>'+esc(c[0])+'</td><td>'+esc(c[1])+'</td><td class="pick">'+esc(c[2])+'</td></tr>';h+='</table>'}
+if(j.note)h+='<div class="meta">'+esc(j.note)+'</div>';el.innerHTML=h}
+else if(j.text)el.textContent=j.text}).catch(()=>{});
+</script>
+<div class="qr"><img src="shop-qr.jpg" alt="店长微信二维码"><div>长按识别添加店长微信</div></div>
+<div style="text-align:center;margin:10px"><button id="backOAbtn" style="padding:12px 28px;font-size:16px">⬅ 一键返回公众号</button></div>
+<script>
+var __backAt=0;function backOA(){var now=Date.now();if(now-__backAt<1200)return;__backAt=now;var inWx=/MicroMessenger/i.test(navigator.userAgent);if(inWx){location.href='https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzY5NTU1NjgzNw==&scene=124#wechat_redirect';return}showOA()}
+function showOA(){var m=document.getElementById('oaModal');if(m){m.style.display='flex';return}m=document.createElement('div');m.id='oaModal';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;align-items:center;justify-content:center';m.innerHTML='<div style="background:#062018;border:2px solid #d4af37;border-radius:16px;padding:20px;text-align:center;max-width:86vw;color:#e8f5ee"><div style="font-size:19px;font-weight:bold;color:#d4af37">禾一赛事公众号</div><img src="oa-qr.jpg" style="width:230px;max-width:70vw;border-radius:10px;margin:12px 0"><div>微信长按识别二维码<br>或截图后到微信扫一扫</div><div style="margin:12px"><button onclick="copyOA()" style="padding:10px 22px;font-size:15px">复制公众号名</button> <button onclick="document.getElementById(\'oaModal\').style.display=\'none\'" style="padding:10px 22px;font-size:15px">关闭</button></div><div style="color:#9fc5ae;font-size:13px">打开微信搜索「禾一赛事」也可进入</div></div>';document.body.appendChild(m)}
+function copyOA(){if(navigator.clipboard){navigator.clipboard.writeText('禾一赛事').then(function(){alert('已复制：禾一赛事，去微信搜索关注')}).catch(function(){alert('公众号名：禾一赛事')})}else{alert('公众号名：禾一赛事')}}
+document.addEventListener('WeixinJSBridgeReady',function(){window.__wxReady=true},false);
+var b=document.getElementById('backOAbtn');b.addEventListener('touchstart',function(e){e.preventDefault();backOA()},{passive:false});b.addEventListener('click',backOA);
+</script>
+<div style="text-align:center;margin:10px"><button onclick="location.href='pan.html'" style="padding:12px 28px;font-size:16px">📈 盘口水位变化</button></div>
+<div class="tabs">
+<div class="tab on" id="t-fb" onclick="show('fb')">⚽ 足球赔率</div>
+<div class="tab" id="t-bb" onclick="show('bb')">🏀 篮球赔率</div>
+<div class="tab" id="t-rs" onclick="show('rs')">🎯 开奖结果</div>
+</div>
+<div id="list">加载中…</div>
+<div class="note">模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。</div>
+<div id="slip"><div id="sel">未选场次，点赔率加入选单</div>
+<div style="margin-top:8px">每注金额 <input id="amt" type="number" value="100" min="2" step="2" inputmode="numeric"> 元 × 倍数 <input id="mult" type="number" value="1" min="1" step="1" inputmode="numeric">
+<button onclick="clearSel()">清空</button> <button onclick="ticket()">生成模拟注单</button> <button onclick="openSplit()">✂️ 拆单</button></div><div id="prize" style="margin-top:6px;color:#00e68c"></div></div>
+<script>
+let sel={},cur='fb',prevOdds={},loadSeq=0,expanded={};
+const API={
+ fb:['https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad,crs,ttg,hafu',
+     'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad,crs,ttg,hafu'],
+ bb:['https://webapi.sporttery.cn/gateway/uniform/basketball/getMatchCalculatorV1.qry?channel=c&poolCode=mnl,hdc,wnm,hilo',
+     'https://webapi.sporttery.cn/gateway/jc/basketball/getMatchCalculatorV1.qry?channel=c&poolCode=mnl,hdc,wnm,hilo']};
+function dstr(off){const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const RES={
+ fb:['https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?matchBeginDate='+dstr(-3)+'&matchEndDate='+dstr(0)+'&leagueId=&pageSize=30&pageNo=1&isFix=0&matchPage=1&pcOrWap=1&channel=c',
+     'https://webapi.sporttery.cn/gateway/jc/football/getMatchResultV1.qry?matchBeginDate='+dstr(-3)+'&matchEndDate='+dstr(0)+'&pageSize=30&pageNo=1&pcOrWap=1'],
+ bb:['https://webapi.sporttery.cn/gateway/uniform/basketball/getMatchResultV1.qry?matchBeginDate='+dstr(-3)+'&matchEndDate='+dstr(0)+'&leagueId=&pageSize=30&pageNo=1&isFix=0&matchPage=1&pcOrWap=1&channel=c',
+     'https://webapi.sporttery.cn/gateway/jc/basketball/getMatchResultV1.qry?matchBeginDate='+dstr(-3)+'&matchEndDate='+dstr(0)+'&pageSize=30&pageNo=1&pcOrWap=1']};
+async function getJSON(urls){for(const u of urls){try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);const r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);const j=await r.json();if(j&&j.value)return j}catch(e){}}return null}
+function show(t){cur=t;['fb','bb','rs'].forEach(x=>document.getElementById('t-'+x).classList.toggle('on',x===t));load()}
+async function load(silent){
+ const seq=++loadSeq,tab=cur;
+ if(!silent)document.getElementById('list').textContent='加载中…';
+ if(tab==='rs'){renderResults(seq);return}
+ const j=await getJSON(API[tab]);
+ if(seq!==loadSeq||tab!==cur)return;
+ if(!j){if(!silent)document.getElementById('list').textContent='数据连接失败，请稍后刷新';return}
+ renderOdds(j);
+}
+function odd(m,pool,label,v){v=parseFloat(v);if(!isFinite(v)||v<=1)return'';v=v.toFixed(2);const id=m.matchNumStr+pool+' · '+label;
+ const q=x=>String(x).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+ const pv=prevOdds[id];let arrow='';if(pv!==undefined&&+v>+pv)arrow=' <span style="color:#ff5252">↑</span>';else if(pv!==undefined&&+v<+pv)arrow=' <span style="color:#00e68c">↓</span>';prevOdds[id]=v;
+ return '<div class="odd" data-id="'+id.replace(/"/g,'&quot;')+'" onclick="pick(\''+q(m.matchNumStr)+'\',\''+q(m.homeTeamAbbName+' vs '+m.awayTeamAbbName)+'\',\''+q(pool+' · '+label)+'\','+v+')">'
+ +label+'<b>'+v+arrow+'</b></div>'}
+function poolRow(m,name,obj,map){if(!obj)return'';let s='';for(const k in map)s+=odd(m,name,map[k],obj[k]);
+ return s?'<div class="pool">'+name+'</div><div class="odds">'+s+'</div>':''}
+// 比分(crs)键格式（体彩官方接口）：sHHsMM 两位比分，如 s01s00=1:0、s00s00=0:0、s02s01=2:1；
+// s1sh=胜其他、s1sd=平其他、s1sa=负其他。旧代码按 s1s0 一位格式取 k[1]/k[3]，故全显示 0:s。
+// 防御兼容：一位格式 s1s0、s0100、1:0/1-0 等变体；无法识别的键（如 single 等元字段）直接跳过，不拼垃圾标签。
+function crsLabel(k){
+ k=String(k).trim().toLowerCase();
+ if(k==='s1sh'||k==='s1h'||k==='-1sh')return'胜其他';
+ if(k==='s1sd'||k==='s1d'||k==='-1sd')return'平其他';
+ if(k==='s1sa'||k==='s1a'||k==='-1sa')return'负其他';
+ let x=k.match(/^s(\d+)s(\d+)$/)||k.match(/^s(\d{2})(\d{2})$/)||k.match(/^(\d+)[:\-](\d+)$/);
+ if(x)return parseInt(x[1],10)+':'+parseInt(x[2],10);
+ return null;
+}
+const CRS_ORDER=['1:0','2:0','2:1','3:0','3:1','3:2','4:0','4:1','4:2','5:0','5:1','5:2','胜其他','0:0','1:1','2:2','3:3','平其他','0:1','0:2','1:2','0:3','1:3','2:3','0:4','1:4','2:4','0:5','1:5','2:5','负其他'];
+function crsSort(a,b){const i=CRS_ORDER.indexOf(a),j=CRS_ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)}
+function renderOdds(j){
+ const groups=(j.value&&j.value.matchInfoList)||[];let h='';
+ for(const g of groups)for(const m of (g.subMatchList||[])){
+  h+='<div class="match"><div class="teams">'+m.matchNumStr+' '+m.homeTeamAbbName+' 🆚 '+m.awayTeamAbbName+'</div>'
+  +'<div class="meta">'+m.leagueAbbName+' · '+m.matchDate+' '+m.matchTime+'</div>';
+  if(cur==='fb'){
+   h+=poolRow(m,'胜平负',m.had,{h:'胜',d:'平',a:'负'});
+   if(m.hhad)h+=poolRow(m,'让球胜平负('+(m.hhad.goalLine||'')+')',m.hhad,{h:'让胜',d:'让平',a:'让负'});
+   h+='<div class="more" data-match="'+m.matchNumStr+'" style="display:'+(expanded[m.matchNumStr]?'block':'none')+'">'
+   h+=poolRow(m,'总进球',m.ttg,{s0:'0球',s1:'1球',s2:'2球',s3:'3球',s4:'4球',s5:'5球',s6:'6球',s7:'7+球'});
+   h+=poolRow(m,'半全场',m.hafu,{hh:'胜胜',hd:'胜平',ha:'胜负',dh:'平胜',dd:'平平',da:'平负',ah:'负胜',ad:'负平',aa:'负负'});
+   if(m.crs){const items=[];for(const k in m.crs){const lb=crsLabel(k);if(lb&&m.crs[k])items.push([lb,m.crs[k]])}
+    items.sort((a,b)=>crsSort(a[0],b[0]));let s='';for(const it of items)s+=odd(m,'比分',it[0],it[1]);
+    if(s)h+='<div class="pool">比分</div><div class="odds">'+s+'</div>'}
+   h+='</div><button style="width:100%;margin-top:10px" data-match="'+m.matchNumStr+'" onclick="toggleMore(this)">'+(expanded[m.matchNumStr]?'收起玩法 ▴':'展开全部玩法 ▾')+'</button>';
+  }else{
+   h+=poolRow(m,'胜负',m.mnl,{h:'主胜',a:'客胜'});
+   if(m.hdc)h+=poolRow(m,'让分('+(m.hdc.goalLine||'')+')',m.hdc,{h:'让分主胜',a:'让分客胜'});
+   if(m.hilo)h+=poolRow(m,'大小分('+(m.hilo.goalLine||'')+')',m.hilo,{h:'大分',l:'小分'});
+   h+='<div class="more" data-match="'+m.matchNumStr+'" style="display:'+(expanded[m.matchNumStr]?'block':'none')+'">';
+   if(m.wnm){let s='';for(const k in m.wnm){if(m.wnm[k])s+=odd(m,'胜分差',k,m.wnm[k])}
+    if(s)h+='<div class="pool">胜分差</div><div class="odds">'+s+'</div>'}
+   h+='</div><button style="width:100%;margin-top:10px" data-match="'+m.matchNumStr+'" onclick="toggleMore(this)">'+(expanded[m.matchNumStr]?'收起玩法 ▴':'展开全部玩法 ▾')+'</button>';
+  }
+  h+='</div>';
+ }
+ document.getElementById('list').innerHTML=h||'暂无在售场次';markSel();
+}
+async function renderResults(seq){
+ let h='';
+ for(const sport of ['fb','bb']){
+  const j=await getJSON(RES[sport]);if(seq!==undefined&&seq!==loadSeq)return;
+  h+='<div class="pool">'+(sport==='fb'?'⚽ 足球':'🏀 篮球')+' 近3天开奖</div>';
+  const list=j&&j.value&&(j.value.matchResultList||j.value.list||[]);
+  if(!list||!list.length){h+='<div class="match">暂无结果或连接失败</div>';continue}
+  for(const m of list){
+   const half=m.sectionsNo1||'',full=m.sectionsNo999||m.finalScore||'';
+   h+='<div class="match"><div class="teams">'+(m.matchNumStr||'')+' '+(m.homeTeamAbbName||m.homeTeamName||'')+' 🆚 '+(m.awayTeamAbbName||m.awayTeamName||'')+'</div>'
+   +'<div class="meta">'+(m.leagueAbbName||'')+' · '+(m.matchDate||'')+' '+(m.matchTime||'')+'</div>'
+   +(full?'<div class="score">全场 '+full+(half?' · 半场 '+half:'')+'</div>':'<div class="meta">待开奖</div>')+'</div>';
+  }
+ }
+ document.getElementById('list').innerHTML=h;
+}
+function toggleMore(btn){const d=btn.previousElementSibling;const open=d.style.display!=='none';d.style.display=open?'none':'block';btn.textContent=open?'展开全部玩法 ▾':'收起玩法 ▴';if(btn.dataset.match)expanded[btn.dataset.match]=!open}
+function pick(num,teams,label,v){
+ if(!sel[num])sel[num]={teams:teams,picks:{}};
+ if(sel[num].picks[label]!==undefined)delete sel[num].picks[label];else sel[num].picks[label]=v;
+ if(!Object.keys(sel[num].picks).length)delete sel[num];
+ markSel();calc();
+}
+function selNotes(){return Object.keys(sel).reduce((a,k)=>a*Object.keys(sel[k].picks).length,1)}
+function selMaxOdds(){return Object.keys(sel).reduce((a,k)=>a*Math.max.apply(null,Object.values(sel[k].picks)),1)}
+function selMinOdds(){return Object.keys(sel).reduce((a,k)=>a*Math.min.apply(null,Object.values(sel[k].picks)),1)}
+function markSel(){document.querySelectorAll('.odd').forEach(e=>{let on=false;for(const k in sel){for(const lb in sel[k].picks){if(k+lb===e.dataset.id)on=true}}e.classList.toggle('sel',on)})}
+function clearSel(){sel={};markSel();calc()}
+function calc(){
+ const ks=Object.keys(sel);
+ document.getElementById('sel').innerHTML=ks.length?ks.map(k=>esc(k)+' '+esc(sel[k].teams)+'：'+Object.keys(sel[k].picks).map(lb=>esc(lb)+'@'+(+sel[k].picks[lb]).toFixed(2)).join('、')).join('<br>'):'未选场次，点赔率加入选单（可多选）';
+ const amt=Math.max(0,+document.getElementById('amt').value||0),mult=Math.max(1,Math.floor(+document.getElementById('mult').value||1));
+ if(!ks.length){document.getElementById('prize').textContent='';return}
+ const notes=selNotes(),maxO=selMaxOdds(),minO=selMinOdds(),totalAmt=amt*mult*notes;
+ document.getElementById('prize').textContent=(ks.length>1?ks.length+'串1复式':'单场复式')+' · 共'+notes+'注（'+ks.map(k=>Object.keys(sel[k].picks).length).join('×')+'）· 投注 '+totalAmt+' 元 · 最高可中 '+(amt*mult*maxO).toFixed(2)+' 元'+(notes>1?' · 最低中奖组合 '+(amt*mult*minO).toFixed(2)+' 元':'');
+}
+document.getElementById('amt').oninput=calc;document.getElementById('mult').oninput=calc;
+load();setInterval(()=>{if(cur!=='rs'&&!document.hidden)load(true)},30000);
+</script>
+<div id="ticket" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;overflow:auto;padding:20px">
+<div style="background:#fff;color:#111;max-width:420px;margin:auto;border-radius:12px;padding:20px;font-family:monospace">
+<div style="text-align:center;font-size:20px;font-weight:bold">禾一赛事 · 模拟注单</div>
+<div style="text-align:center;color:#666;font-size:12px">模拟演示 · 非真实票据 · 购彩请到店</div>
+<hr><div id="t-body"></div><hr>
+<div style="text-align:center"><img src="shop-qr.jpg" alt="店长微信二维码" style="width:150px"><div style="font-size:12px">长按识别添加店长微信<br>选好方案到店打票</div></div>
+<button onclick="copyTicket()" style="width:100%;margin-top:14px;padding:12px">📋 一键复制注单</button>
+<button onclick="document.getElementById('ticket').style.display='none'" style="width:100%;margin-top:8px;padding:12px">关闭</button>
+</div></div>
+<script>
+function copyTicket(){const t=document.getElementById('t-body').innerText+'\n禾一赛事 · 模拟注单（非真实票据，购彩请到店）';
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('已复制，可粘贴发送')).catch(()=>alert(t));else alert(t)}
+function ticket(){
+ const ks=Object.keys(sel);
+ if(!ks.length){alert('先点赔率选场次');return}
+ const amt=Math.max(0,+document.getElementById('amt').value||0),mult=Math.max(1,Math.floor(+document.getElementById('mult').value||1));
+ const notes=selNotes(),maxO=selMaxOdds(),minO=selMinOdds(),totalAmt=amt*mult*notes;
+ const now=new Date().toLocaleString('zh-CN');
+ let h='<div>时间：'+now+'</div><div>过关方式：'+(ks.length>1?ks.length+'串1复式':'单场复式')+' · 共'+notes+'注</div><hr>';
+ ks.forEach((k,i)=>{h+='<div>第'+(i+1)+'场 '+esc(k)+'<br>'+esc(sel[k].teams)+'<br>选择：'+Object.keys(sel[k].picks).map(lb=>esc(lb)+' @'+(+sel[k].picks[lb]).toFixed(2)).join('、')+'</div><br>'});
+ h+='<hr><div>投注金额：'+totalAmt+' 元（每注'+amt+'元 × '+mult+'倍 × '+notes+'注）</div>'
+ +'<div>最高组合赔率：'+maxO.toFixed(2)+'</div>'
+ +'<div style="font-size:18px;font-weight:bold">最高可中：'+(amt*mult*maxO).toFixed(2)+' 元</div>'
+ +(notes>1?'<div>最低中奖组合：'+(amt*mult*minO).toFixed(2)+' 元</div>':'')
+ +'<div>最高预计净赚：'+(amt*mult*maxO-totalAmt).toFixed(2)+' 元</div>';
+ document.getElementById('t-body').innerHTML=h;
+ document.getElementById('ticket').style.display='block';
+}
+</script>
+
+<div id="splitPanel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:30;overflow:auto;padding:16px">
+<div style="background:#062018;border:2px solid #d4af37;border-radius:14px;max-width:560px;margin:auto;padding:18px;color:#e8f5ee">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="color:#d4af37;font-size:19px;font-weight:bold">✂️ 竞彩拆单</div><button onclick="document.getElementById('splitPanel').style.display='none'">关闭</button></div>
+<div style="font-size:13px;color:#9fc5ae;line-height:1.6;margin:8px 0">复式拆单：每行一场，写本场所有选项赔率（逗号分隔），自动拆成单式注数。例：<br>周二001: 1.27,3.40<br>周二002: 1.78,3.20,4.10</div>
+<textarea id="splitInput" rows="5" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #1d6a45;background:#04150f;color:#fff;font-size:15px" placeholder="周二001: 1.27,3.40"></textarea>
+<div style="margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px">
+<button onclick="importSelToSplit()">从选单导入</button>
+<label>倍数 <input id="splitMult" type="number" value="1" min="1" max="99" step="1" inputmode="numeric" style="width:56px;padding:6px;border-radius:6px;border:1px solid #1d6a45;background:#04150f;color:#fff"></label>
+<label>每票上限 <input id="splitCap" type="number" value="6000" min="2" step="2" inputmode="numeric" style="width:76px;padding:6px;border-radius:6px;border:1px solid #1d6a45;background:#04150f;color:#fff"> 元</label>
+<label>目标总金额(选填) <input id="splitTarget" type="number" value="" min="0" step="2" inputmode="numeric" placeholder="大额分票" style="width:96px;padding:6px;border-radius:6px;border:1px solid #1d6a45;background:#04150f;color:#fff"> 元</label>
+</div>
+<button onclick="runSplit()" style="width:100%;padding:13px;font-size:16px">计算拆单</button>
+<div id="splitResult" style="margin-top:12px;line-height:1.7;font-size:15px"></div>
+<button id="splitCopyBtn" onclick="copySplit()" style="width:100%;margin-top:10px;padding:12px;display:none">📋 一键复制拆单结果</button>
+<div style="font-size:12px;color:#9fc5ae;margin-top:10px;line-height:1.6">规则标注：竞彩单注2元；倍投2–99倍（1倍为不倍投）；单张彩票最大投注金额20000元。每票上限默认6000元为店内/自定义分票上限，可改。最高奖金为理论值，未计单注奖金限额与赔率变动。模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。</div>
+</div></div>
+<script>
+function parseSplitLines(text){
+ const rows=[];
+ String(text||'').split(/\n+/).forEach(function(line){
+  line=line.trim();if(!line)return;
+  let name='',rest=line;
+  const ci=line.search(/[:：]/);
+  if(ci>=0){name=line.slice(0,ci).trim();rest=line.slice(ci+1)}
+  else{const m=line.match(/^(\S+)\s+(.*)$/);if(m&&/[^\d.,\s]/.test(m[1])){name=m[1];rest=m[2]}}
+  const odds=(rest.match(/\d+\.\d+|\d+/g)||[]).map(Number).filter(function(v){return isFinite(v)&&v>1&&v<10000});
+  if(odds.length)rows.push({name:name||('第'+(rows.length+1)+'场'),odds:odds});
+ });
+ return rows;
+}
+function splitCalc(rows,mult,cap,target){
+ mult=Math.max(1,Math.min(99,Math.floor(+mult||1)));
+ cap=Math.max(2,+cap||6000);
+ if(!rows.length)return{error:'请先输入至少一场赔率，或从选单导入'};
+ const notes=rows.reduce(function(a,r){return a*r.odds.length},1);
+ const base=notes*2; // 1倍总金额
+ let totalMult=mult,adjusted=false,actualTarget=null;
+ if(target&&+target>0){
+  totalMult=Math.max(1,Math.round(+target/base));
+  actualTarget=base*totalMult;adjusted=(actualTarget!==+target);
+ }
+ const total=base*totalMult;
+ const maxOdds=rows.reduce(function(a,r){return a*Math.max.apply(null,r.odds)},1);
+ const minOdds=rows.reduce(function(a,r){return a*Math.min.apply(null,r.odds)},1);
+ // combos list (cap display)
+ let combos=[[]];
+ if(notes<=500){rows.forEach(function(r){const n=[];combos.forEach(function(c){r.odds.forEach(function(o){n.push(c.concat([o]))})});combos=n})}
+ else combos=[];
+ const comboList=combos.map(function(c){const t=c.reduce(function(a,b){return a*b},1);return{odds:c,totalOdds:t,prize:2*totalMult*t}});
+ // 分票
+ const tickets=[];
+ const maxMultPerTicket=Math.min(99,Math.floor(cap/base));
+ if(maxMultPerTicket>=1){
+  let remain=totalMult;
+  while(remain>0){const m=Math.min(maxMultPerTicket,remain);tickets.push({mult:m,notes:notes,amount:base*m});remain-=m}
+ }else{
+  // 1倍复式已超上限：按注拆票
+  const notesPerTicket=Math.max(1,Math.floor(cap/(2*totalMult)));
+  let remainNotes=notes;
+  while(remainNotes>0){const n=Math.min(notesPerTicket,remainNotes);tickets.push({mult:totalMult,notes:n,amount:n*2*totalMult});remainNotes-=n}
+ }
+ return{rows:rows,notes:notes,base:base,mult:totalMult,cap:cap,total:total,adjusted:adjusted,actualTarget:actualTarget,
+  perNote:2*totalMult,maxOdds:maxOdds,minOdds:minOdds,maxPrize:2*totalMult*maxOdds,minPrize:2*totalMult*minOdds,
+  combos:comboList,tickets:tickets};
+}
+let __splitText='';
+function openSplit(){document.getElementById('splitPanel').style.display='block';
+ if(!document.getElementById('splitInput').value.trim()&&Object.keys(sel).length)importSelToSplit();}
+function importSelToSplit(){
+ const ks=Object.keys(sel);
+ if(!ks.length){alert('选单为空，先点赔率选场次，或手动输入');return}
+ document.getElementById('splitInput').value=ks.map(function(k){return k+' '+sel[k].teams+': '+Object.values(sel[k].picks).map(function(v){return (+v).toFixed(2)}).join(',')}).join('\n');
+}
+function fmt(n){return (+n).toFixed(2)}
+function runSplit(){
+ const rows=parseSplitLines(document.getElementById('splitInput').value);
+ const r=splitCalc(rows,document.getElementById('splitMult').value,document.getElementById('splitCap').value,document.getElementById('splitTarget').value);
+ const el=document.getElementById('splitResult');
+ if(r.error){el.innerHTML='<span style="color:#ff8a80">'+r.error+'</span>';return}
+ let h='<div style="color:#d4af37;font-weight:bold">① 复式拆单</div>';
+ r.rows.forEach(function(row){h+='<div>'+esc(row.name)+'：'+row.odds.length+'个选项（'+row.odds.map(fmt).join(' / ')+'）</div>'});
+ h+='<div>单式注数：<b style="color:#00e68c">'+r.notes+' 注</b>（'+r.rows.map(function(x){return x.odds.length}).join('×')+'）</div>'
+ +'<div>每注金额：2元 × '+r.mult+'倍 = '+r.perNote+' 元</div>'
+ +'<div>总金额：<b style="color:#00e68c">'+r.total+' 元</b>'+(r.adjusted?'（目标金额按整倍调整为 '+r.actualTarget+' 元）':'')+'</div>'
+ +'<div>最高奖金（理论）：<b style="color:#00e68c">'+fmt(r.maxPrize)+' 元</b>（最高组合赔率 '+fmt(r.maxOdds)+'）</div>'
+ +'<div>最低中奖组合奖金（理论）：'+fmt(r.minPrize)+' 元（赔率 '+fmt(r.minOdds)+'）</div>';
+ if(r.combos.length&&r.combos.length<=200){
+  h+='<div style="margin-top:8px;color:#d4af37;font-weight:bold">单式明细（'+r.combos.length+'注）</div>';
+  r.combos.forEach(function(c,i){h+='<div style="font-size:13px">第'+(i+1)+'注：'+c.odds.map(fmt).join(' × ')+' = '+fmt(c.totalOdds)+'，中奖 '+fmt(c.prize)+' 元</div>'});
+ }else if(r.notes>200){h+='<div style="font-size:13px;color:#9fc5ae">注数较多，单式明细不逐条列出（共'+r.notes+'注）</div>'}
+ h+='<div style="margin-top:10px;color:#d4af37;font-weight:bold">② 大额分票（每票≤'+r.cap+'元）</div>'
+ +'<div>共拆 <b style="color:#00e68c">'+r.tickets.length+' 张票</b></div>';
+ // 合并相同票型展示
+ const groups={};r.tickets.forEach(function(t){const k=t.notes+'注×'+t.mult+'倍='+t.amount+'元';groups[k]=(groups[k]||0)+1});
+ Object.keys(groups).forEach(function(k){h+='<div>'+groups[k]+' 张：每票 '+k+'</div>'});
+ el.innerHTML=h;
+ __splitText=el.innerText+'\n禾一赛事 · 拆单模拟（非真实票据，购彩请到店）';
+ document.getElementById('splitCopyBtn').style.display='block';
+}
+function copySplit(){if(navigator.clipboard)navigator.clipboard.writeText(__splitText).then(function(){alert('已复制，可粘贴发送')}).catch(function(){alert(__splitText)});else alert(__splitText)}
+</script>
+</body></html>
