@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>禾一赛事 · 盘口水位</title>
+<style>body{margin:0;background:#04150f;color:#e8f5ee;font-family:sans-serif;padding:12px}
+h1{color:#d4af37;text-align:center;font-size:21px;margin:8px}
+.match{background:#0a2a1e;border:1px solid #14532d;border-radius:12px;padding:12px;margin:12px 0}
+.teams{font-size:16px;font-weight:bold}.meta{color:#9fc5ae;font-size:13px;margin:4px 0}
+.row{display:flex;gap:6px;margin-top:6px}.cell{flex:1;background:#062018;border:1px solid #1d6a45;border-radius:8px;padding:7px 2px;text-align:center;font-size:13px}
+.cell b{display:block;color:#00e68c;font-size:16px}.up{color:#ff5252}.down{color:#00e68c}
+.pool{color:#d4af37;font-size:14px;margin-top:10px}
+button{background:#d4af37;border:0;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:15px}
+.note{color:#9fc5ae;font-size:12px;text-align:center;margin-top:16px;line-height:1.6}</style></head><body>
+<h1>📈 禾一赛事 · 盘口水位变化</h1>
+<div style="text-align:center"><button onclick="location.href='index.html'">⬅ 返回显示屏</button></div>
+<div class="pool">🌍 国外权威盘口（每日更新）</div>
+<div id="foreign" class="match">加载中…</div>
+<div class="pool">🇨🇳 竞彩官方赔率（实时 · 与今日首次打开对比）</div>
+<div id="list">加载中…</div>
+<div class="note">国内数据：中国体育彩票竞彩官方接口，30秒自动刷新<br>国外盘口：欧赔/亚盘权威机构汇总，每日推荐发布时更新<br>模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。</div>
+<script>
+const API=['https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad',
+'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad'];
+async function getJSON(urls){for(const u of urls){try{const r=await fetch(u);const j=await r.json();if(j&&j.value)return j}catch(e){}}return null}
+function arrow(cur,base){if(base===undefined)return'';const d=(+cur)-(+base);if(d>0.001)return' <span class="up">↑'+d.toFixed(2)+'</span>';if(d<-0.001)return' <span class="down">↓'+Math.abs(d).toFixed(2)+'</span>';return' <span style="color:#9fc5ae">—</span>'}
+async function load(){
+ const j=await getJSON(API);if(!j){document.getElementById('list').textContent='数据连接失败，请稍后刷新';return}
+ const today=new Date().toISOString().slice(0,10);let snap={};
+ try{snap=JSON.parse(localStorage.getItem('panSnap')||'{}')}catch(e){}
+ if(snap.date!==today)snap={date:today,odds:{}};
+ let h='';
+ for(const g of (j.value.matchInfoList||[]))for(const m of (g.subMatchList||[])){
+  h+='<div class="match"><div class="teams">'+m.matchNumStr+' '+m.homeTeamAbbName+' 🆚 '+m.awayTeamAbbName+'</div>'
+  +'<div class="meta">'+m.leagueAbbName+' · '+m.matchDate+' '+m.matchTime+'</div>';
+  const pools=[['胜平负',m.had,{h:'胜',d:'平',a:'负'}]];
+  if(m.hhad)pools.push(['让球('+(m.hhad.goalLine||'')+')',m.hhad,{h:'让胜',d:'让平',a:'让负'}]);
+  for(const [name,obj,map] of pools){if(!obj)continue;h+='<div class="pool">'+name+'</div><div class="row">';
+   for(const k in map){const v=obj[k];if(!v)continue;const id=m.matchNumStr+name+k;
+    if(snap.odds[id]===undefined)snap.odds[id]=v;
+    h+='<div class="cell">'+map[k]+'<b>'+v+arrow(v,snap.odds[id])+'</b></div>'}
+   h+='</div>'}
+  h+='</div>';
+ }
+ localStorage.setItem('panSnap',JSON.stringify(snap));
+ document.getElementById('list').innerHTML=h||'暂无在售场次';
+}
+fetch('pan.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{
+ document.getElementById('foreign').innerHTML=(j&&j.html)?j.html:'国外盘口汇总 18:00 前随推荐一同更新，敬请期待。';
+}).catch(()=>{document.getElementById('foreign').textContent='国外盘口汇总 18:00 前更新。'});
+load();setInterval(load,30000);
+</script></body></html>
