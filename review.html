@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>禾一赛事 · 昨日复盘</title>
+<link rel="icon" href="icon.png"><meta name="theme-color" content="#04150f">
+<style>body{margin:0;background:#04150f url(dragon-bg.jpg) center top/cover fixed;color:#e8f5ee;font-family:sans-serif;padding:12px}
+h1{color:#d4af37;text-align:center;font-size:22px;margin:8px}
+.sub{text-align:center;color:#c9a94e;font-size:13px;letter-spacing:3px;margin:-2px 0 8px}
+.nav{display:flex;gap:8px;margin:12px 0}.nav button{flex:1}
+button{background:#d4af37;border:0;padding:12px 10px;border-radius:10px;font-weight:bold;font-size:15px;color:#04150f;cursor:pointer}
+button.ghost{background:rgba(10,42,30,.85);color:#d4af37;border:1px solid #d4af37}
+.card{background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:12px 0}
+.teams{font-size:17px;font-weight:bold}.meta{color:#9fc5ae;font-size:13px;margin:4px 0;line-height:1.6}
+.score{color:#00e68c;font-weight:bold}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:6px 0;border-radius:10px;overflow:hidden}
+th,td{padding:7px 8px;border-bottom:1px solid #14532d;text-align:left;word-break:break-word}
+th{background:linear-gradient(180deg,#0d3b28,#062018);color:#d4af37}
+tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.hit{color:#00e68c;font-weight:bold}.miss{color:#ff8a8a;font-weight:bold}
+.summary{background:rgba(10,42,30,.9);border:1px solid #d4af37;border-radius:12px;padding:14px;margin:12px 0;text-align:center;color:#d4af37;font-weight:bold;font-size:16px}
+.note{color:#9fc5ae;font-size:12px;text-align:center;margin:16px 0;line-height:1.7}
+@media(max-width:380px){.teams{font-size:15px}h1{font-size:19px}table{font-size:13px}}</style></head><body>
+<h1>📋 禾一赛事 · 昨日复盘</h1>
+<div class="sub">道法自然 · 顺势而为 · 阴阳平衡</div>
+<div class="nav">
+<button onclick="location.href='index.html'">⬅ 显示屏</button>
+<button class="ghost" onclick="location.href='recommend.html'">🎯 今日推荐</button>
+<button class="ghost" onclick="location.href='pan.html'">📈 盘口水位</button>
+</div>
+<div id="body"><div class="card">昨日复盘加载中…</div></div>
+<div class="note">模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。<br>复盘按原推荐版本计命中，不承诺必中。</div>
+<script>
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+fetch('recommend.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){
+ var el=document.getElementById('body');
+ var y=j&&j.yesterday;
+ if(!y||!y.matches||!y.matches.length){el.innerHTML='<div class="card">昨日复盘整理中，敬请期待。</div>';return}
+ var hit=0,total=0,cards='';
+ y.matches.forEach(function(m){
+  cards+='<div class="card"><div class="teams">'+esc(m.match)+' '+esc(m.teams)
+   +(m.result?' <span class="score">赛果 '+esc(m.result)+'</span>':' <span class="meta">待开奖</span>')+'</div>'
+   +'<table><tr><th>玩法</th><th>原推荐</th><th>信心</th><th>结果</th></tr>';
+  (m.plays||[]).forEach(function(p){
+   var mark='<span class="meta">不计</span>';
+   if(p[3]===true){mark='<span class="hit">✅中</span>';hit++;total++}
+   else if(p[3]===false){mark='<span class="miss">❌未中</span>';total++}
+   cards+='<tr><td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td><td>'+esc(p[2]||'-')+'</td><td>'+mark+'</td></tr>';
+  });
+  cards+='</table></div>';
+ });
+ var h='<div class="meta" style="text-align:center">'+esc(y.date||'')+' 推荐复盘 · 共'+y.matches.length+'场</div>';
+ if(total>0)h+='<div class="summary">昨日命中 '+hit+'/'+total+' · 中奖率 '+(hit/total*100).toFixed(0)+'%</div>';
+ else h+='<div class="summary">命中情况待核对后更新，不预估中奖率</div>';
+ h+=cards;
+ if(y.note)h+='<div class="meta">'+esc(y.note)+'</div>';
+ el.innerHTML=h;
+}).catch(function(){document.getElementById('body').innerHTML='<div class="card">数据连接失败，请稍后刷新。</div>'});
+</script></body></html>

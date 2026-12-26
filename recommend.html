@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>禾一赛事 · 今日推荐</title>
+<link rel="icon" href="icon.png"><meta name="theme-color" content="#04150f">
+<style>body{margin:0;background:#04150f url(dragon-bg.jpg) center top/cover fixed;color:#e8f5ee;font-family:sans-serif;padding:12px}
+h1{color:#d4af37;text-align:center;font-size:22px;margin:8px}
+.sub{text-align:center;color:#c9a94e;font-size:13px;letter-spacing:3px;margin:-2px 0 8px}
+.nav{display:flex;gap:8px;margin:12px 0}.nav button{flex:1}
+button{background:#d4af37;border:0;padding:12px 10px;border-radius:10px;font-weight:bold;font-size:15px;color:#04150f;cursor:pointer}
+button.ghost{background:rgba(10,42,30,.85);color:#d4af37;border:1px solid #d4af37}
+.card{background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:12px 0}
+.card.gold{border-color:#d4af37}
+.teams{font-size:17px;font-weight:bold}.meta{color:#9fc5ae;font-size:13px;margin:4px 0;line-height:1.6}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:6px 0;border-radius:10px;overflow:hidden}
+th,td{padding:7px 8px;border-bottom:1px solid #14532d;text-align:left;word-break:break-word}
+th{background:linear-gradient(180deg,#0d3b28,#062018);color:#d4af37}
+tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+td.pick{color:#00e68c;font-weight:bold}
+.pool{color:#d4af37;font-size:15px;font-weight:bold;margin:14px 0 4px}
+.note{color:#9fc5ae;font-size:12px;text-align:center;margin:16px 0;line-height:1.7}
+@media(max-width:380px){.teams{font-size:15px}h1{font-size:19px}table{font-size:13px}}</style></head><body>
+<h1>🎯 禾一赛事 · 今日推荐</h1>
+<div class="sub">道法自然 · 顺势而为 · 阴阳平衡</div>
+<div class="nav">
+<button onclick="location.href='index.html'">⬅ 显示屏</button>
+<button class="ghost" onclick="location.href='review.html'">📋 昨日复盘</button>
+<button class="ghost" onclick="location.href='pan.html'">📈 盘口水位</button>
+</div>
+<div id="body"><div class="card">今日推荐加载中…</div></div>
+<div class="note">模拟演示，不售彩；购彩请到店。理性购彩，未满18岁禁止。<br>不承诺必中，竞彩实时价以店内终端为准。</div>
+<script>
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function numOf(m){var x=String(m.match||'').match(/(\d+)\s*$/);return x?parseInt(x[1],10):0}
+fetch('recommend.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){
+ var el=document.getElementById('body');
+ if(!j||!j.matches){el.innerHTML='<div class="card">今日推荐情报发布中，敬请期待。</div>';return}
+ if(j.date&&j.date!==todayStr()){el.innerHTML='<div class="card">今日推荐情报发布中，敬请期待。（数据日期 '+esc(j.date)+'）</div>';return}
+ var fb=j.matches.filter(function(m){return numOf(m)<300});
+ var bb=j.matches.filter(function(m){return numOf(m)>=300});
+ var h='<div class="meta" style="text-align:center">'+esc(j.date)+' 今日推荐（'+esc(j.updated||'')+'核）· 主发足球</div>';
+ h+='<div class="pool">⚽ 足球推荐（'+fb.length+'场）</div>';
+ if(!fb.length)h+='<div class="card">今日暂无足球推荐。</div>';
+ fb.forEach(function(m){
+  h+='<div class="card gold"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div><div class="meta">'+esc(m.time||'')+'</div>'
+  +'<table><tr><th>玩法</th><th>推荐</th><th>信心</th></tr>';
+  (m.plays||[]).forEach(function(p){h+='<tr><td>'+esc(p[0])+'</td><td class="pick">'+esc(p[1])+'</td><td>'+esc(p[2]||'-')+'</td></tr>'});
+  h+='</table></div>';
+ });
+ var combos=(j.combos||[]).filter(function(c){return String(c[0]).indexOf('篮球')<0});
+ if(combos.length){
+  h+='<div class="pool">🔗 串关组合（足球）</div><div class="card"><table><tr><th>组合</th><th>选择</th><th>总赔率</th></tr>';
+  combos.forEach(function(c){h+='<tr><td>'+esc(c[0])+'</td><td>'+esc(c[1])+'</td><td class="pick">'+esc(c[2])+'</td></tr>'});
+  h+='</table></div>';
+ }
+ if(bb.length){
+  h+='<div class="pool">🏀 篮球场次（仅场次信息，不做推荐预测）</div><div class="card">';
+  bb.forEach(function(m){h+='<div style="padding:4px 0;border-bottom:1px solid #14532d">'+esc(m.match)+' '+esc(m.teams)+' <span class="meta">'+esc(m.time||'')+'</span></div>'});
+  h+='</div>';
+ }
+ if(j.note)h+='<div class="meta">'+esc(j.note)+'</div>';
+ el.innerHTML=h;
+}).catch(function(){document.getElementById('body').innerHTML='<div class="card">数据连接失败，请稍后刷新。</div>'});
+</script></body></html>

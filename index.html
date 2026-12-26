@@ -25,6 +25,11 @@ button{background:#d4af37;border:0;padding:8px 14px;border-radius:8px;font-weigh
 <div id="countdown" style="text-align:center;color:#ffcf4d;font-size:16px;font-weight:bold;margin:6px"></div>
 <div id="visitorBar" style="text-align:center;color:#9fc5ae;font-size:13px;margin:4px">👁 本站总访问 <b id="busuanzi_value_site_pv" style="color:#00e68c">-</b> 次 · 总访客 <b id="busuanzi_value_site_uv" style="color:#00e68c">-</b> 人</div>
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<div style="display:flex;gap:8px;margin:12px 0">
+<button onclick="location.href='recommend.html'" style="flex:1;padding:14px 6px;font-size:16px">🎯 今日推荐</button>
+<button onclick="location.href='review.html'" style="flex:1;padding:14px 6px;font-size:16px">📋 昨日复盘</button>
+<button onclick="location.href='pan.html'" style="flex:1;padding:14px 6px;font-size:16px">📈 盘口水位</button>
+</div>
 <div id="addHome" style="display:none;background:linear-gradient(180deg,rgba(212,175,55,.22),rgba(10,42,30,.9));border:1px solid #d4af37;border-radius:12px;padding:10px 12px;margin:10px 0;position:relative">
 <button id="addHomeX" aria-label="关闭" style="position:absolute;right:6px;top:6px;padding:2px 9px;border-radius:50%">✕</button>
 <div style="color:#ffcf4d;font-weight:bold;font-size:15px">📌 把显示屏放到手机桌面</div>
@@ -62,7 +67,7 @@ document.getElementById('shareBtn').onclick=function(){
 })();
 </script>
 <div id="recommend" style="background:rgba(10,42,30,.85);border:1px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0">
-<div style="color:#d4af37;font-weight:bold;font-size:16px">🎯 今日推荐</div>
+<div style="color:#d4af37;font-weight:bold;font-size:16px">🎯 今日推荐 <button onclick="location.href='recommend.html'" style="float:right;padding:6px 14px;font-size:13px">打开独立页 ›</button></div>
 <div id="rec-body" style="margin-top:6px;line-height:1.6">推荐情报 18:00 前发布，敬请期待。回复公众号「今日」也可查看。</div></div>
 <script>
 function tickCd(){const n=new Date(),day=n.getDay(),closeH=(day===0||day===6)?23:22;const c=new Date(n);c.setHours(closeH,0,0,0);let d=c-n;const el=document.getElementById('countdown');
@@ -86,7 +91,7 @@ else if(j.text)el.textContent=j.text}).catch(()=>{});
 </script>
 
 <div id="yesterday" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
-<div style="color:#d4af37;font-weight:bold;font-size:16px">📋 昨日复盘</div>
+<div style="color:#d4af37;font-weight:bold;font-size:16px">📋 昨日复盘 <button onclick="location.href='review.html'" style="float:right;padding:6px 14px;font-size:13px">打开独立页 ›</button></div>
 <div id="y-body" style="margin-top:6px;line-height:1.6">昨日复盘整理中，敬请期待。</div></div>
 <div id="movers" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
 <div style="color:#d4af37;font-weight:bold;font-size:16px">🔥 赔率异动榜</div>
