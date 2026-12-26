@@ -626,6 +626,13 @@ function checkFavRemind(){
   if(window.Notification&&Notification.permission==='granted')new Notification('禾一赛事 · 收藏场次提醒',{body:msgs.join('；')});}
 }
 function fallbackResultsHTML(sport){
+ var rec=window.__rec;
+ if(sport==='fb'&&rec&&rec.matches&&rec.matches.length){
+  var fb=rec.matches.filter(function(m){return /00[1-9]|01[0-9]/.test(m.match)&&!/3\d\d/.test(m.match)});
+  var rows=fb.map(function(m){var txt=(m.plays&&m.plays[0]&&m.plays[0][1])||'';var mm=txt.match(/已结束\s*(\d+[-:]\d+)/);
+   return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+' <span class="meta">'+esc(m.time||'')+'</span></div>'+(mm?'<div class="score">全场 '+esc(mm[1])+'</div>':'<div class="meta">未开赛</div>')+'</div>'}).join('');
+  if(rows)return rows+'<div class="meta">官方接口暂未连通，以上为已核实赛果/赛程（'+esc(rec.date||'')+'），接口恢复后自动刷新直播比分。</div>';
+ }
  var y=window.__rec&&window.__rec.yesterday;
  if(sport==='fb'&&y&&y.matches&&y.matches.length){
   return y.matches.map(function(m){return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div>'+(m.result?'<div class="score">全场 '+esc(m.result)+'</div>':'<div class="meta">待开奖</div>')+'</div>'}).join('')
@@ -634,7 +641,7 @@ function fallbackResultsHTML(sport){
  return '<div class="match">暂无结果，正在重试官方接口…</div>';
 }
 async function loadLive(){
- var el=document.getElementById('live-body');if(!el)return;el.textContent='比分直播 / 赛果加载中…';
+ var el=document.getElementById('live-body');if(!el)return;el.textContent='比分直播 / 赛果加载中…';setTimeout(function(){if(el.textContent.indexOf('加载中')>=0)el.innerHTML=fallbackResultsHTML('fb')},9000);
  // 足球+篮球 直播（getMatchDataPageListV1?method=all）与赛果（getMatchResultV1，value.matchResult[]）
  // 四路并行拉取、互不阻塞；篮球接口 jc/basketball 同构参数（董事长2026-12-23要求）
  var all=await Promise.all([
@@ -651,7 +658,7 @@ async function loadLive(){
  };
  h+=sec('🔴⚽ 足球比分直播',all[0].list,false,false);
  h+=sec('🎯⚽ 足球最新赛果',all[1].list,false,true);
-   if(!all[0].list.length&&!all[1].list.length&&!all[2].list.length&&!all[3].list.length)h=fallbackResultsHTML('fb');
+   if(!all[0].list.length&&!all[1].list.length)h=fallbackResultsHTML('fb');
  el.innerHTML=h;
 }
 function makeSlipPoster(){
