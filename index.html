@@ -78,9 +78,6 @@ function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 fetch('recommend.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j)window.__rec=j}).catch(()=>{});
 </script>
 
-<div id="movers" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
-<div style="color:#d4af37;font-weight:bold;font-size:16px">🔥 赔率异动榜</div>
-<div id="movers-body" style="margin-top:6px;line-height:1.7">赔率异动监测中：与本机首次打开时赔率对比，刷新后显示涨跌。</div></div>
 <div id="live" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
 <div style="color:#d4af37;font-weight:bold;font-size:16px">⚽🏀 比分直播 / 赛果</div>
 <div id="live-body" style="margin-top:6px;line-height:1.7">比分直播 / 最新赛果加载中（体彩官方接口，自动刷新）。</div>
@@ -107,7 +104,7 @@ var b=document.getElementById('backOAbtn');b.addEventListener('touchstart',funct
 <div style="margin-top:8px">每注金额 <input id="amt" type="number" value="100" min="2" step="2" inputmode="numeric"> 元 × 倍数 <input id="mult" type="number" value="1" min="1" step="1" inputmode="numeric">
 <button onclick="clearSel()">清空</button> <button onclick="ticket()">生成模拟注单</button> <button onclick="openSplit()">✂️ 拆单</button> <button onclick="makeSlipPoster()">🖼 分享图</button></div><div id="prize" style="margin-top:6px;color:#00e68c"></div></div>
 <script>
-let sel={},cur='fb',prevOdds={},loadSeq=0,expanded={};window.__matches={};window.__oddBase=null;
+let sel={},cur='fb',prevOdds={},loadSeq=0,expanded={};window.__matches={};
 const API={
  fb:['https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad,crs,ttg,hafu',
      'https://webapi.sporttery.cn/gateway/jc/football/getMatchCalculatorV1.qry?channel=c&poolCode=had,hhad,crs,ttg,hafu'],
@@ -202,7 +199,6 @@ function odd(m,pool,label,v){v=parseFloat(v);if(!isFinite(v)||v<=1)return'';v=v.
  const pv=prevOdds[id];let arrow='';if(pv!==undefined&&+v>+pv)arrow=' <span style="color:#ff5252">↑</span>';else if(pv!==undefined&&+v<+pv)arrow=' <span style="color:#00e68c">↓</span>';prevOdds[id]=v;
  if(!window.__matches[m.matchNumStr])window.__matches[m.matchNumStr]={teams:m.homeTeamAbbName+' vs '+m.awayTeamAbbName,date:m.matchDate,time:m.matchTime,odds:{}};
  window.__matches[m.matchNumStr].odds[pool+' · '+label]=+v;
- if(window.recordBase)recordBase(id,+v,m.matchNumStr+' '+pool+' · '+label);
  return '<div class="odd" data-id="'+id.replace(/"/g,'&quot;')+'" onclick="pick(\''+q(m.matchNumStr)+'\',\''+q(m.homeTeamAbbName+' vs '+m.awayTeamAbbName)+'\',\''+q(pool+' · '+label)+'\','+v+')">'
  +label+'<b>'+v+arrow+'</b></div>'}
 // 单关识别（董事长2026-12-23要求：单关场次注明「单」并红色提亮整场）。
@@ -286,7 +282,7 @@ function renderOdds(j){
   h+='</div>';
   if(window.__matches[m.matchNumStr]){window.__matches[m.matchNumStr].single=sg.isSingle;window.__matches[m.matchNumStr].singlePools=sg.codes}
  }
- document.getElementById('list').innerHTML=h||'暂无在售场次';markSel();if(window.renderMovers)renderMovers();if(window.checkFavRemind)checkFavRemind();
+ document.getElementById('list').innerHTML=h||'暂无在售场次';markSel();if(window.checkFavRemind)checkFavRemind();
 }
 async function renderResults(seq){
  let h='';
@@ -558,7 +554,7 @@ markOptMode();
 function copySplit(){if(navigator.clipboard)navigator.clipboard.writeText(__splitText).then(function(){alert('已复制，可粘贴发送')}).catch(function(){alert(__splitText)});else alert(__splitText)}
 </script>
 <script>
-// ===== 互动功能：跟单/分享图/昨日复盘/收藏提醒/异动榜/赛果 =====
+// ===== 互动功能：跟单/分享图/昨日复盘/收藏提醒/赛果 =====
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function renderYesterday(j){
@@ -637,22 +633,6 @@ function checkFavRemind(){
  if(msgs.length){lsSet('heyiReminded',reminded);var b=document.getElementById('favBanner');
   b.style.display='block';b.innerHTML=msgs.join('<br>');
   if(window.Notification&&Notification.permission==='granted')new Notification('禾一赛事 · 收藏场次提醒',{body:msgs.join('；')});}
-}
-function recordBase(id,v,label){
- if(!window.__oddBase){window.__oddBase=lsGet('heyiOddBase',null);
-  if(!window.__oddBase||window.__oddBase.date!==todayStr())window.__oddBase={date:todayStr(),map:{},labels:{}};}
- if(window.__oddBase.map[id]===undefined){window.__oddBase.map[id]=v;window.__oddBase.labels[id]=label;lsSet('heyiOddBase',window.__oddBase);}
-}
-function renderMovers(){
- var el=document.getElementById('movers-body');if(!el||!window.__oddBase)return;
- var rows=[];
- Object.keys(window.__matches).forEach(function(num){var reg=window.__matches[num];
-  Object.keys(reg.odds).forEach(function(k){var id=num+k,base=window.__oddBase.map[id],cur=reg.odds[k];
-   if(base&&cur!==base)rows.push({label:num+' '+reg.teams+' '+k,base:base,cur:cur,pct:(cur-base)/base*100});});});
- rows.sort(function(a,b){return Math.abs(b.pct)-Math.abs(a.pct)});
- if(!rows.length){el.textContent='暂无异动：与本机首次打开时赔率一致，赔率变化后自动上榜。';return}
- el.innerHTML=rows.slice(0,5).map(function(r,i){var up=r.pct>0;
-  return '<div>'+(i+1)+'. '+esc(r.label)+' '+r.base.toFixed(2)+' → '+r.cur.toFixed(2)+' <span style="color:'+(up?'#ff5252':'#00e68c')+'">'+(up?'↑':'↓')+Math.abs(r.pct).toFixed(1)+'%</span></div>'}).join('');
 }
 function fallbackResultsHTML(sport){
  var y=window.__rec&&window.__rec.yesterday;
