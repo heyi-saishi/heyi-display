@@ -629,13 +629,13 @@ function fallbackResultsHTML(sport){
  var rec=window.__rec;
  if(sport==='fb'&&rec&&rec.matches&&rec.matches.length){
   var fb=rec.matches.filter(function(m){return /00[1-9]|01[0-9]/.test(m.match)&&!/3\d\d/.test(m.match)});
-  var rows=fb.map(function(m){var txt=(m.plays&&m.plays[0]&&m.plays[0][1])||'';var mm=txt.match(/已结束\s*(\d+[-:]\d+)/);
-   return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+' <span class="meta">'+esc(m.time||'')+'</span></div>'+(mm?'<div class="score">全场 '+esc(mm[1])+'</div>':'<div class="meta">未开赛</div>')+'</div>'}).join('');
+  var rows=fb.map(function(m){var txt=(m.plays&&m.plays[0]&&m.plays[0][1])||'';var mm=txt.match(/已结束\s*(\d+[-:]\d+)/);var full=m.result||(mm&&mm[1]);var hm=txt.match(/半场\s*(\d+[-:]\d+)/);var half=m.half||(hm&&hm[1]);
+   return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+' <span class="meta">'+esc(m.time||'')+'</span></div>'+(full?'<div class="score">'+(half?'半场 '+esc(half)+' · ':'')+'全场 '+esc(full)+'</div>':(half?'<div class="score">半场 '+esc(half)+' · 下半场进行中</div>':'<div class="meta">未开赛</div>'))+'</div>'}).join('');
   if(rows)return rows+'<div class="meta">官方接口暂未连通，以上为已核实赛果/赛程（'+esc(rec.date||'')+'），接口恢复后自动刷新直播比分。</div>';
  }
  var y=window.__rec&&window.__rec.yesterday;
  if(sport==='fb'&&y&&y.matches&&y.matches.length){
-  return y.matches.map(function(m){return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div>'+(m.result?'<div class="score">全场 '+esc(m.result)+'</div>':'<div class="meta">待开奖</div>')+'</div>'}).join('')
+  return y.matches.map(function(m){return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div>'+(m.result?'<div class="score">'+(m.half?'半场 '+esc(m.half)+' · ':'')+'全场 '+esc(m.result)+'</div>':'<div class="meta">待开奖</div>')+'</div>'}).join('')
   +'<div class="meta">官方接口暂未连通，以上为已核实赛果（'+esc(y.date||'')+'），接口恢复后自动更新。</div>';
  }
  return '<div class="match">暂无结果，正在重试官方接口…</div>';
