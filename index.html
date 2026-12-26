@@ -79,7 +79,7 @@ fetch('recommend.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j)
 </script>
 
 <div id="live" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
-<div style="color:#d4af37;font-weight:bold;font-size:16px">⚽🏀 比分直播 / 赛果</div>
+<div style="color:#d4af37;font-weight:bold;font-size:16px">⚽ 比分直播 / 赛果（足球）</div>
 <div id="live-body" style="margin-top:6px;line-height:1.7">比分直播 / 最新赛果加载中（体彩官方接口，自动刷新）。</div>
 <button onclick="loadLive()" style="margin-top:8px;padding:10px 20px">刷新赛果</button></div>
 <div id="favBanner" style="display:none;background:#3a2a00;border:1px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0;color:#ffcf4d"></div>
@@ -638,8 +638,7 @@ async function loadLive(){
  // 足球+篮球 直播（getMatchDataPageListV1?method=all）与赛果（getMatchResultV1，value.matchResult[]）
  // 四路并行拉取、互不阻塞；篮球接口 jc/basketball 同构参数（董事长2026-12-23要求）
  var all=await Promise.all([
-  getListJSON(liveURLs('football'),liveList),getListJSON(resURLs('football'),resultList),
-  getListJSON(liveURLs('basketball'),liveList),getListJSON(resURLs('basketball'),resultList)]);
+  getListJSON(liveURLs('football'),liveList),getListJSON(resURLs('football'),resultList)]);
  var h='';
  var sec=function(title,list,bb,isRes){
   if(!list.length)return '<div style="color:#d4af37;font-weight:bold;margin-top:8px">'+title+'</div><div style="color:#9fc5ae">暂无数据，正在重试官方接口…</div>';
@@ -652,9 +651,7 @@ async function loadLive(){
  };
  h+=sec('🔴⚽ 足球比分直播',all[0].list,false,false);
  h+=sec('🎯⚽ 足球最新赛果',all[1].list,false,true);
- h+=sec('🔴🏀 篮球比分直播',all[2].list,true,false);
- h+=sec('🎯🏀 篮球最新赛果',all[3].list,true,true);
- if(!all[0].list.length&&!all[1].list.length&&!all[2].list.length&&!all[3].list.length)h=fallbackResultsHTML('fb');
+   if(!all[0].list.length&&!all[1].list.length&&!all[2].list.length&&!all[3].list.length)h=fallbackResultsHTML('fb');
  el.innerHTML=h;
 }
 function makeSlipPoster(){
