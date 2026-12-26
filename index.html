@@ -66,9 +66,6 @@ document.getElementById('shareBtn').onclick=function(){
 };
 })();
 </script>
-<div id="recommend" style="background:rgba(10,42,30,.85);border:1px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0">
-<div style="color:#d4af37;font-weight:bold;font-size:16px">🎯 今日推荐 <button onclick="location.href='recommend.html'" style="float:right;padding:6px 14px;font-size:13px">打开独立页 ›</button></div>
-<div id="rec-body" style="margin-top:6px;line-height:1.6">推荐情报 18:00 前发布，敬请期待。回复公众号「今日」也可查看。</div></div>
 <script>
 function tickCd(){const n=new Date(),day=n.getDay(),closeH=(day===0||day===6)?23:22;const c=new Date(n);c.setHours(closeH,0,0,0);let d=c-n;const el=document.getElementById('countdown');
 if(d<=0){el.textContent='⏰ 今日已停售，明日场次请看公众号「今日」';return}
@@ -78,21 +75,9 @@ el.textContent='⏰ 距今日停售（'+closeH+':00）还有 '+h+'小时'+m+'分
 tickCd();setInterval(tickCd,1000);
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-fetch('recommend.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{const el=document.getElementById('rec-body');if(!j)return;window.__rec=j;if(window.renderYesterday)renderYesterday(j);
-if(j.date&&j.date!==todayStr()){el.innerHTML='今日推荐情报发布中，敬请期待。回复公众号「今日」也可查看。';return}
-if(j.matches){let h='<div class="meta">'+esc(j.date)+' 今日推荐（'+esc(j.updated||'')+'核）</div>';
-for(const m of j.matches){h+='<div style="font-weight:bold;margin-top:10px">'+esc(m.match)+' '+esc(m.teams)+' <span style="color:#9fc5ae;font-weight:normal">'+esc(m.time)+'</span> <button onclick="followRec(\''+esc(m.match)+'\')" style="padding:5px 12px;font-size:13px">一键跟单</button></div><table class="rec-table"><tr><th>玩法</th><th>推荐</th><th>信心</th></tr>';
-for(const p of m.plays)h+='<tr><td>'+esc(p[0])+'</td><td class="pick">'+esc(p[1])+'</td><td>'+esc(p[2]||'-')+'</td></tr>';
-h+='</table>'}
-h+='<button onclick="followAll()" style="width:100%;padding:12px;margin:6px 0">🎯 一键跟全部推荐</button>';if(j.combos){h+='<table class="rec-table"><tr><th>串关组合</th><th>选择</th><th>总赔率</th></tr>';
-for(const c of j.combos)h+='<tr><td>'+esc(c[0])+'</td><td>'+esc(c[1])+'</td><td class="pick">'+esc(c[2])+'</td></tr>';h+='</table>'}
-if(j.note)h+='<div class="meta">'+esc(j.note)+'</div>';el.innerHTML=h}
-else if(j.text)el.textContent=j.text}).catch(()=>{});
+fetch('recommend.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j)window.__rec=j}).catch(()=>{});
 </script>
 
-<div id="yesterday" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
-<div style="color:#d4af37;font-weight:bold;font-size:16px">📋 昨日复盘 <button onclick="location.href='review.html'" style="float:right;padding:6px 14px;font-size:13px">打开独立页 ›</button></div>
-<div id="y-body" style="margin-top:6px;line-height:1.6">昨日复盘整理中，敬请期待。</div></div>
 <div id="movers" style="background:rgba(10,42,30,.85);border:1px solid #14532d;border-radius:12px;padding:12px;margin:10px 0">
 <div style="color:#d4af37;font-weight:bold;font-size:16px">🔥 赔率异动榜</div>
 <div id="movers-body" style="margin-top:6px;line-height:1.7">赔率异动监测中：与本机首次打开时赔率对比，刷新后显示涨跌。</div></div>
