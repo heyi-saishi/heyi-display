@@ -133,7 +133,7 @@ function liveURLs(sport){
   'https://webapi.sporttery.cn/gateway/uniform/'+sport+'/getMatchDataPageListV1.qry?method=all&_='+t];
 }
 const RES={fb:null,bb:null};
-async function fetchJSONOnce(u){try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);const r=await fetch(u,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(tm);if(!r.ok)return null;const j=await r.json();return (j&&(j.value||j.data))?j:null}catch(e){return null}}
+async function fetchJSONOnce(u){try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);const r=await fetch(u,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(tm);if(!r.ok)return null;const j=await r.json();return (j&&(j.value||j.data||j.events))?j:null}catch(e){return null}}
 async function getJSON(urls){if(typeof urls==='function')urls=urls();for(let round=0;round<2;round++){for(const u of urls){const j=await fetchJSONOnce(u);if(j)return j}if(round===0)await new Promise(r=>setTimeout(r,800))}return null}
 // 赛果/直播专用：必须解析出非空列表才算成功，否则继续试下一个接口变体。
 // 旧逻辑只要响应里有 value 就返回，字段认错/空列表时永远不会走兜底接口。
@@ -625,42 +625,99 @@ function checkFavRemind(){
   b.style.display='block';b.innerHTML=msgs.join('<br>');
   if(window.Notification&&Notification.permission==='granted')new Notification('禾一赛事 · 收藏场次提醒',{body:msgs.join('；')});}
 }
+// 实时比分源（2026-12-26董事长要求解决已开赛仍显示未开赛）：
+// ESPN公开scoreboard接口（免费、无key、跨域CORS，搜索核实为其官网同源接口），
+// 每60秒刷新（页面底部定时器）；体彩官方接口567拦截时不再只靠静态兜底。
+// 接口不通时按开赛时间推断进行中状态，并显示recommend.json里已核实的半场比分，绝不编造实时比分。
+const ESPN_LEAGUES=['eng.1','eng.2','aus.1','esp.1','ger.1','ita.1','fra.1','ned.1','por.1','sco.1','uefa.champions','uefa.europa'];
+const TEAM_EN={'维拉':'aston villa','利兹联':'leeds','埃弗顿':'everton','桑德兰':'sunderland','热刺':'tottenham','伯恩茅斯':'bournemouth','伊普斯维奇':'ipswich','布伦特福德':'brentford','赫尔城':'hull','利物浦':'liverpool','纽卡斯尔':'newcastle united','曼城':'manchester city','曼联':'manchester united','阿森纳':'arsenal','切尔西':'chelsea','西悉尼':'western sydney','纽喷气机':'newcastle jets','谢菲尔德联':'sheffield united','谢菲联':'sheffield united','米德尔斯堡':'middlesbrough','博尔顿':'bolton','伯恩利':'burnley','普雷斯顿':'preston','德比郡':'derby','加的夫城':'cardiff','斯旺西':'swansea','考文垂':'coventry','莱斯特城':'leicester','南安普顿':'southampton','诺维奇':'norwich','沃特福德':'watford','西布朗':'west bromwich','布莱克本':'blackburn','布里斯托尔城':'bristol city','米尔沃尔':'millwall','女王公园':'queens park','斯托克城':'stoke','伯明翰':'birmingham','朴茨茅斯':'portsmouth','牛津联':'oxford','雷克瑟姆':'wrexham','查尔顿':'charlton','皇马':'real madrid','巴萨':'barcelona','马竞':'atletico','拜仁':'bayern','多特蒙德':'dortmund','勒沃库森':'leverkusen','莱比锡':'leipzig','国际米兰':'inter','AC米兰':'milan','尤文图斯':'juventus','那不勒斯':'napoli','罗马':'roma','巴黎圣日耳曼':'paris saint','马赛':'marseille','摩纳哥':'monaco','阿贾克斯':'ajax','埃因霍温':'psv','费耶诺德':'feyenoord','本菲卡':'benfica','波尔图':'porto','葡萄牙体育':'sporting','凯尔特人':'celtic','流浪者':'rangers','布莱顿':'brighton','富勒姆':'fulham','水晶宫':'crystal palace','狼队':'wolves','西汉姆联':'west ham','诺丁汉森林':'nottingham','伯恩茅斯':'bournemouth'};
+function teamKey(cn){cn=String(cn||'').trim();if(TEAM_EN[cn])return TEAM_EN[cn];for(const k in TEAM_EN)if(cn.indexOf(k)>=0)return TEAM_EN[k];return cn.toLowerCase()}
+function espnDates(){const out=[];for(let off=0;off>=-1;off--){const d=new Date(Date.now()+off*864e5);out.push(d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'))}return out}
+async function fetchESPN(){
+ const urls=[];for(const lg of ESPN_LEAGUES)for(const dt of espnDates())urls.push('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+dt+'&limit=100');
+ const res=await Promise.all(urls.map(u=>fetchJSONOnce(u).catch(()=>null)));
+ const evs=[];const seen={};
+ for(const j of res){if(!j||!Array.isArray(j.events))continue;for(const e of j.events){if(e&&e.id&&!seen[e.id]){seen[e.id]=1;evs.push(e)}}}
+ return evs;
+}
+function espnInfo(e){
+ const c=(e.competitions&&e.competitions[0])||{};const comps=c.competitors||[];
+ const home=comps.filter(x=>x.homeAway==='home')[0]||comps[0]||{};const away=comps.filter(x=>x.homeAway==='away')[0]||comps[1]||{};
+ const name=x=>String((x.team&&(x.team.displayName||x.team.name))||'').toLowerCase();
+ const st=(e.status&&e.status.type)||{};const clock=(e.status&&e.status.displayClock)||'';const period=(e.status&&e.status.period)||0;
+ const ls=x=>(x.linescores&&x.linescores[0]&&x.linescores[0].value!==undefined)?x.linescores[0].value:null;
+ const hh=ls(home),ah=ls(away);
+ return{homeName:name(home),awayName:name(away),homeScore:home.score,awayScore:away.score,
+  half:(hh!==null&&ah!==null&&(period>=2||st.state==='post'||/half|ht/i.test(st.name||st.detail||'')))?hh+'-'+ah:'',
+  state:st.state||'',detail:st.shortDetail||st.detail||'',clock:clock,period:period};
+}
+function findESPN(evs,teams){
+ const parts=String(teams||'').split(/\s+vs\s+/i);if(parts.length<2)return null;
+ const hk=teamKey(parts[0]),ak=teamKey(parts[1]);
+ for(const e of evs){const i=espnInfo(e);if(i.homeName.indexOf(hk)>=0&&i.awayName.indexOf(ak)>=0)return i}
+ return null;
+}
+function kickoffMs(m,rec){
+ const t=String(m.time||'');const mm=t.match(/(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})/);if(!mm)return null;
+ const year=(rec&&rec.date)?+String(rec.date).slice(0,4):new Date().getFullYear();
+ return new Date(year,+mm[1]-1,+mm[2],+mm[3],+mm[4]).getTime();
+}
+function inferStatus(m,rec){
+ const ko=kickoffMs(m,rec);if(!ko)return{label:'未开赛'};
+ const mins=(Date.now()-ko)/60000;
+ if(mins<0)return{label:'未开赛'};
+ if(mins<50)return{label:'🔴 上半场进行中（约'+Math.max(1,Math.floor(mins))+'分钟，比分接口更新中）'};
+ if(mins<65)return{label:'🔴 中场/下半场刚开始'};
+ if(mins<118)return{label:'🔴 下半场进行中（约'+Math.min(90,Math.floor(mins-15))+'分钟，比分接口更新中）'};
+ return{label:'已结束（比分待核实）'};
+}
+function liveRowHTML(m,rec,evs){
+ const txt=(m.plays&&m.plays[0]&&m.plays[0][1])||'';
+ const mm=txt.match(/已结束\s*(\d+[-:]\d+)/);const full=m.result||(mm&&mm[1]);
+ const hm=txt.match(/半场\s*(\d+[-:]\d+)/);let half=m.half||(hm&&hm[1])||'';
+ const info=evs?findESPN(evs,m.teams):null;
+ let body='';
+ if(info&&info.state==='in'){
+  if(info.half)half=info.half;
+  const ht=/half|^ht$/i.test(info.detail||'');
+  body='<div class="score">🔴 '+(ht?'中场休息':('进行中 '+esc(info.clock||'')))+' · 实时比分 '+esc(info.homeScore)+'-'+esc(info.awayScore)+(half?' · 半场 '+esc(half):'')+'</div>';
+ }else if(info&&info.state==='post'){
+  if(info.half)half=info.half;
+  body='<div class="score">'+(half?'半场 '+esc(half)+' · ':'')+'全场 '+esc(info.homeScore)+'-'+esc(info.awayScore)+'</div>';
+ }else if(full){
+  body='<div class="score">'+(half?'半场 '+esc(half)+' · ':'')+'全场 '+esc(full)+'</div>';
+ }else{
+  const inf=inferStatus(m,rec);
+  body='<div class="'+(inf.label.indexOf('🔴')>=0?'score':'meta')+'">'+esc(inf.label)+(half?' · 已核实半场 '+esc(half):'')+'</div>';
+ }
+ return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+' <span class="meta">'+esc(m.time||'')+'</span></div>'+body+'</div>';
+}
 function fallbackResultsHTML(sport){
  var rec=window.__rec;
  if(sport==='fb'&&rec&&rec.matches&&rec.matches.length){
-  var fb=rec.matches.filter(function(m){return /00[1-9]|01[0-9]/.test(m.match)&&!/3\d\d/.test(m.match)});
-  var rows=fb.map(function(m){var txt=(m.plays&&m.plays[0]&&m.plays[0][1])||'';var mm=txt.match(/已结束\s*(\d+[-:]\d+)/);var full=m.result||(mm&&mm[1]);var hm=txt.match(/半场\s*(\d+[-:]\d+)/);var half=m.half||(hm&&hm[1]);
-   return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+' <span class="meta">'+esc(m.time||'')+'</span></div>'+(full?'<div class="score">'+(half?'半场 '+esc(half)+' · ':'')+'全场 '+esc(full)+'</div>':(half?'<div class="score">半场 '+esc(half)+' · 下半场进行中</div>':'<div class="meta">未开赛</div>'))+'</div>'}).join('');
-  if(rows)return rows+'<div class="meta">官方接口暂未连通，以上为已核实赛果/赛程（'+esc(rec.date||'')+'），接口恢复后自动刷新直播比分。</div>';
+  var fb=rec.matches.filter(function(m){return !/3\d\d/.test(m.match)});
+  var rows=fb.map(function(m){return liveRowHTML(m,rec,null)}).join('');
+  if(rows)return rows+'<div class="meta">实时比分源暂未连通，按开赛时间推断状态、已核实半场照常显示（'+esc(rec.date||'')+'），每60秒自动重试。</div>';
  }
- var y=window.__rec&&window.__rec.yesterday;
- if(sport==='fb'&&y&&y.matches&&y.matches.length){
-  return y.matches.map(function(m){return '<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div>'+(m.result?'<div class="score">'+(m.half?'半场 '+esc(m.half)+' · ':'')+'全场 '+esc(m.result)+'</div>':'<div class="meta">待开奖</div>')+'</div>'}).join('')
-  +'<div class="meta">官方接口暂未连通，以上为已核实赛果（'+esc(y.date||'')+'），接口恢复后自动更新。</div>';
- }
- return '<div class="match">暂无结果，正在重试官方接口…</div>';
+ return '<div class="match">暂无结果，正在重试实时比分源…</div>';
 }
 async function loadLive(){
- var el=document.getElementById('live-body');if(!el)return;el.textContent='比分直播 / 赛果加载中…';setTimeout(function(){if(el.textContent.indexOf('加载中')>=0)el.innerHTML=fallbackResultsHTML('fb')},9000);
- // 足球+篮球 直播（getMatchDataPageListV1?method=all）与赛果（getMatchResultV1，value.matchResult[]）
- // 四路并行拉取、互不阻塞；篮球接口 jc/basketball 同构参数（董事长2026-12-23要求）
- var all=await Promise.all([
-  getListJSON(liveURLs('football'),liveList),getListJSON(resURLs('football'),resultList)]);
- var h='';
- var sec=function(title,list,bb,isRes){
-  if(!list.length)return '<div style="color:#d4af37;font-weight:bold;margin-top:8px">'+title+'</div><div style="color:#9fc5ae">暂无数据，正在重试官方接口…</div>';
-  return '<div style="color:#d4af37;font-weight:bold;margin-top:8px">'+title+'</div>'+list.slice(0,12).map(function(m){
-   var sc=scoreOf(m),st=mStatus(m),min=mMinute(m),periods=bb?bbPeriods(m):[],outs=(bb&&isRes)?bbOutcomes(m):'';
-   return '<div>'+esc(mNum(m))+' '+esc(mHome(m))+' 🆚 '+esc(mAway(m))
-    +(sc.full?' <b style="color:#00e68c">'+(isRes?'全场 ':'')+esc(sc.full)+'</b>'+(bb?(periods.length?' 分节 '+esc(periods.join(' / ')):''):(sc.half?' 半场 '+esc(sc.half):'')):' <span style="color:#9fc5ae">'+(isRes?'待开奖':'未开赛')+'</span>')
-    +(st?' <span style="color:#ffcf4d">'+esc(st)+'</span>':'')+(min?' <span style="color:#ffcf4d">'+esc(min)+'\'</span>':'')
-    +(outs?'<div style="color:#00e68c;font-size:13px">'+esc(outs)+'</div>':'')+'</div>'}).join('');
- };
- h+=sec('🔴⚽ 足球比分直播',all[0].list,false,false);
- h+=sec('🎯⚽ 足球最新赛果',all[1].list,false,true);
-   if(!all[0].list.length&&!all[1].list.length)h=fallbackResultsHTML('fb');
- el.innerHTML=h;
+ var el=document.getElementById('live-body');if(!el)return;
+ try{const r=await fetch('recommend.json?t='+Date.now());if(r.ok)window.__rec=await r.json()}catch(e){}
+ var rec=window.__rec;
+ if(!rec||!rec.matches){el.innerHTML=fallbackResultsHTML('fb');return}
+ var fb=rec.matches.filter(function(m){return !/3\d\d/.test(m.match)});
+ // 先按时间推断渲染，绝不让已开赛场次停在未开赛；ESPN回来再覆盖实时比分
+ el.innerHTML=fb.map(function(m){return liveRowHTML(m,rec,null)}).join('');
+ var evs=await fetchESPN();
+ if(evs&&evs.length){
+  el.innerHTML=fb.map(function(m){return liveRowHTML(m,rec,evs)}).join('')
+   +'<div class="meta">实时比分源：ESPN公开接口 · 每60秒自动刷新 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'更新</div>';
+ }else{
+  el.innerHTML=fallbackResultsHTML('fb');
+ }
 }
+
 function makeSlipPoster(){
  var ks=Object.keys(sel);if(!ks.length){alert('先点赔率选场次');return}
  var amt=Math.max(0,+document.getElementById('amt').value||0),mult=Math.max(1,Math.floor(+document.getElementById('mult').value||1));
