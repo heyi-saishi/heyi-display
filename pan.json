@@ -1,6 +1,6 @@
 {
- "updated": "12:45",
- "source": "Pinnacle盘口(英超6场 oddshistory联赛页12:44北京时间现查抓取04:44UTC;周六001 agentbets 12:00北京时间快照Pinnacle行12:45现查;亚盘/大小球港盘水位);在售足球7场;较12:30仅007微动,其余未变",
+ "updated": "12:59",
+ "source": "Pinnacle盘口(英超6场 oddshistory联赛页12:59北京时间现查抓取04:59UTC;周六001 agentbets 12:00北京时间快照Pinnacle行12:59现查;亚盘/大小球港盘水位);在售足球7场;较12:45:002/005/016变动,其余未变",
  "date": "2026-12-26",
  "matches": [
   {
@@ -9,47 +9,47 @@
    "euro_h": "1.719",
    "euro_d": "4.610",
    "euro_a": "4.240",
-   "euro_trend": "较12:30未变",
+   "euro_trend": "较12:45未变",
    "asian_line": "主让0.75球",
    "asian_home": "0.893",
    "asian_away": "1.010",
-   "asian_trend": "较12:30未变",
+   "asian_trend": "较12:45未变",
    "ou_line": "3.75球",
    "ou_over": "1.050",
    "ou_under": "0.847",
-   "ou_trend": "较12:30未变"
+   "ou_trend": "较12:45未变"
   },
   {
    "match": "周六002",
    "teams": "维拉 vs 利兹联 (12-26 20:30)",
-   "euro_h": "2.180",
+   "euro_h": "2.170",
    "euro_d": "3.540",
-   "euro_a": "3.460",
-   "euro_trend": "较12:30未变",
+   "euro_a": "3.470",
+   "euro_trend": "主↓2.180→2.170 客↑3.460→3.470",
    "asian_line": "主让0.25球",
    "asian_home": "0.884",
    "asian_away": "1.030",
-   "asian_trend": "较12:30未变",
+   "asian_trend": "较12:45未变",
    "ou_line": "2.5球",
    "ou_over": "0.862",
    "ou_under": "1.030",
-   "ou_trend": "较12:30未变"
+   "ou_trend": "较12:45未变"
   },
   {
    "match": "周六005",
    "teams": "埃弗顿 vs 桑德兰 (12-26 23:00)",
-   "euro_h": "1.943",
-   "euro_d": "3.440",
-   "euro_a": "4.420",
-   "euro_trend": "较12:30未变",
+   "euro_h": "1.952",
+   "euro_d": "3.410",
+   "euro_a": "4.430",
+   "euro_trend": "主↑1.943→1.952 平↓3.440→3.410",
    "asian_line": "主让0.5球",
-   "asian_home": "0.943",
-   "asian_away": "0.961",
-   "asian_trend": "较12:30未变",
+   "asian_home": "0.952",
+   "asian_away": "0.952",
+   "asian_trend": "主升水0.943→0.952",
    "ou_line": "2.25球",
-   "ou_over": "0.952",
-   "ou_under": "0.934",
-   "ou_trend": "较12:30未变"
+   "ou_over": "0.990",
+   "ou_under": "0.900",
+   "ou_trend": "大升水0.952→0.990 小降水"
   },
   {
    "match": "周六006",
@@ -57,15 +57,15 @@
    "euro_h": "2.260",
    "euro_d": "3.550",
    "euro_a": "3.260",
-   "euro_trend": "较12:30未变",
+   "euro_trend": "较12:45未变",
    "asian_line": "主让0.25球",
    "asian_home": "0.961",
    "asian_away": "0.943",
-   "asian_trend": "较12:30未变",
+   "asian_trend": "较12:45未变",
    "ou_line": "2.75球",
    "ou_over": "0.952",
    "ou_under": "0.934",
-   "ou_trend": "较12:30未变"
+   "ou_trend": "较12:45未变"
   },
   {
    "match": "周六007",
@@ -73,31 +73,31 @@
    "euro_h": "4.870",
    "euro_d": "4.300",
    "euro_a": "1.680",
-   "euro_trend": "主↓4.88→4.87 客↑1.675→1.680",
+   "euro_trend": "较12:45未变",
    "asian_line": "主受让0.75球",
    "asian_home": "1.060",
    "asian_away": "0.862",
-   "asian_trend": "客升水0.854→0.862",
+   "asian_trend": "较12:45未变",
    "ou_line": "3球",
    "ou_over": "0.952",
    "ou_under": "0.934",
-   "ou_trend": "较12:30未变"
+   "ou_trend": "较12:45未变"
   },
   {
    "match": "周六016",
    "teams": "赫尔城 vs 利物浦 (12-27 01:30)",
-   "euro_h": "6.440",
-   "euro_d": "4.820",
-   "euro_a": "1.487",
-   "euro_trend": "较12:30未变",
+   "euro_h": "6.480",
+   "euro_d": "4.930",
+   "euro_a": "1.476",
+   "euro_trend": "主↑6.440→6.480 客↓1.487→1.476",
    "asian_line": "主受让1.25球",
-   "asian_home": "0.862",
-   "asian_away": "1.050",
-   "asian_trend": "较12:30未变",
+   "asian_home": "0.900",
+   "asian_away": "1.010",
+   "asian_trend": "主升水0.862→0.900 客降水",
    "ou_line": "3.25球",
-   "ou_over": "1.020",
-   "ou_under": "0.869",
-   "ou_trend": "较12:30未变"
+   "ou_over": "0.909",
+   "ou_under": "0.980",
+   "ou_trend": "大降水1.020→0.909 小升水"
   },
   {
    "match": "周六017",
@@ -105,15 +105,15 @@
    "euro_h": "3.680",
    "euro_d": "4.030",
    "euro_a": "1.952",
-   "euro_trend": "较12:30未变",
+   "euro_trend": "较12:45未变",
    "asian_line": "主受让0.5球",
    "asian_home": "0.952",
    "asian_away": "0.952",
-   "asian_trend": "较12:30未变",
+   "asian_trend": "较12:45未变",
    "ou_line": "3球",
    "ou_over": "0.877",
    "ou_under": "1.020",
-   "ou_trend": "较12:30未变"
+   "ou_trend": "较12:45未变"
   }
  ]
 }
