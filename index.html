@@ -68,7 +68,7 @@ document.getElementById('shareBtn').onclick=function(){
 </script>
 <script>
 function tickCd(){const n=new Date(),day=n.getDay(),closeH=(day===0||day===6)?23:22;const c=new Date(n);c.setHours(closeH,0,0,0);let d=c-n;const el=document.getElementById('countdown');
-if(d<=0){el.textContent='⏰ 今日已停售，明日场次请看公众号「今日」';return}
+if(d<=0){el.textContent='⏰ 今日已停售，明日场次请看显示屏更新';return}
 if(n.getHours()<9){el.textContent='⏰ 今日09:00开售 · 距停售（'+closeH+':00）还有 '+Math.floor(d/36e5)+'小时'+Math.floor(d%36e5/6e4)+'分';return}
 const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),sec=Math.floor(d%6e4/1e3);
 el.textContent='⏰ 距今日停售（'+closeH+':00）还有 '+h+'小时'+m+'分'+sec+'秒 · 选好方案请到店';}
@@ -84,15 +84,6 @@ fetch('recommend.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j)
 <button onclick="loadLive()" style="margin-top:8px;padding:10px 20px">刷新赛果</button></div>
 <div id="favBanner" style="display:none;background:#3a2a00;border:1px solid #d4af37;border-radius:12px;padding:12px;margin:10px 0;color:#ffcf4d"></div>
 <div class="qr"><img src="shop-qr.jpg" alt="店长微信二维码"><div>长按识别添加店长微信</div></div>
-<div style="text-align:center;margin:10px"><button id="backOAbtn" style="padding:12px 28px;font-size:16px">⬅ 一键返回公众号</button></div>
-<script>
-var __backAt=0;function backOA(){var now=Date.now();if(now-__backAt<1200)return;__backAt=now;var inWx=/MicroMessenger/i.test(navigator.userAgent);if(inWx){location.href='https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzY5NTU1NjgzNw==&scene=124#wechat_redirect';return}showOA()}
-function showOA(){var m=document.getElementById('oaModal');if(m){m.style.display='flex';return}m=document.createElement('div');m.id='oaModal';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;align-items:center;justify-content:center';m.innerHTML='<div style="background:#062018;border:2px solid #d4af37;border-radius:16px;padding:20px;text-align:center;max-width:86vw;color:#e8f5ee"><div style="font-size:19px;font-weight:bold;color:#d4af37">禾一赛事公众号</div><img src="oa-qr.jpg" style="width:230px;max-width:70vw;border-radius:10px;margin:12px 0"><div>微信长按识别二维码<br>或截图后到微信扫一扫</div><div style="margin:12px"><button onclick="copyOA()" style="padding:10px 22px;font-size:15px">复制公众号名</button> <button onclick="document.getElementById(\'oaModal\').style.display=\'none\'" style="padding:10px 22px;font-size:15px">关闭</button></div><div style="color:#9fc5ae;font-size:13px">打开微信搜索「禾一赛事」也可进入</div></div>';document.body.appendChild(m)}
-function copyOA(){if(navigator.clipboard){navigator.clipboard.writeText('禾一赛事').then(function(){alert('已复制：禾一赛事，去微信搜索关注')}).catch(function(){alert('公众号名：禾一赛事')})}else{alert('公众号名：禾一赛事')}}
-document.addEventListener('WeixinJSBridgeReady',function(){window.__wxReady=true},false);
-var b=document.getElementById('backOAbtn');b.addEventListener('touchstart',function(e){e.preventDefault();backOA()},{passive:false});b.addEventListener('click',backOA);
-</script>
-<div style="text-align:center;margin:10px"><button onclick="location.href='pan.html'" style="padding:12px 28px;font-size:16px">📈 盘口水位变化</button></div>
 <div class="tabs">
 <div class="tab on" id="t-fb" onclick="show('fb')">⚽ 足球赔率</div>
 <div class="tab" id="t-bb" onclick="show('bb')">🏀 篮球赔率</div>
