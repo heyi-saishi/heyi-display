@@ -1,23 +1,23 @@
 {
- "updated": "16:16",
- "source": "Pinnacle盘口(16:16复核:英超6场oddshistory联赛页抓取08:16UTC=16:16北京时间;周六001 agentbets 07:00UTC=15:00北京时间快照Pinnacle行,无更新抓取;亚盘/大小球港盘水位);在售足球7场",
+ "updated": "16:31",
+ "source": "Pinnacle盘口(16:31复核:英超6场oddshistory联赛页抓取08:16UTC=16:16北京时间,较上版未变;周六001 agentbets 08:00UTC=16:00北京时间快照Pinnacle行;亚盘/大小球港盘水位);在售足球7场",
  "date": "2026-12-26",
  "matches": [
   {
    "match": "周六001",
    "teams": "西悉尼 vs 纽喷气机 (12-26 16:40)",
-   "euro_h": "1.775",
-   "euro_d": "4.580",
-   "euro_a": "3.980",
-   "euro_trend": "较16:00未变(15:00快照)",
+   "euro_h": "1.794",
+   "euro_d": "4.600",
+   "euro_a": "3.870",
+   "euro_trend": "主胜↑平↑客胜↓(16:00快照)",
    "asian_line": "主让0.75球",
-   "asian_home": "0.971",
+   "asian_home": "1.000",
    "asian_away": "-",
-   "asian_trend": "较16:00未变",
+   "asian_trend": "上盘升水",
    "ou_line": "3.75球",
-   "ou_over": "1.040",
-   "ou_under": "0.855",
-   "ou_trend": "较16:00未变"
+   "ou_over": "1.000",
+   "ou_under": "0.893",
+   "ou_trend": "大球降水小球升水"
   },
   {
    "match": "周六002",
@@ -25,15 +25,15 @@
    "euro_h": "2.170",
    "euro_d": "3.580",
    "euro_a": "3.510",
-   "euro_trend": "主胜↑平↑客胜↓",
+   "euro_trend": "较16:16未变",
    "asian_line": "主让0.25球",
    "asian_home": "0.877",
    "asian_away": "1.050",
-   "asian_trend": "上盘升水",
+   "asian_trend": "较16:16未变",
    "ou_line": "2.75球",
    "ou_over": "1.020",
    "ou_under": "0.877",
-   "ou_trend": "盘口2.5→2.75升盘"
+   "ou_trend": "较16:16未变"
   },
   {
    "match": "周六005",
@@ -41,15 +41,15 @@
    "euro_h": "1.970",
    "euro_d": "3.540",
    "euro_a": "4.210",
-   "euro_trend": "主胜↑平↑客胜↓",
+   "euro_trend": "较16:16未变",
    "asian_line": "主让0.5球",
    "asian_home": "0.980",
    "asian_away": "0.943",
-   "asian_trend": "上盘升水",
+   "asian_trend": "较16:16未变",
    "ou_line": "2.5球",
    "ou_over": "1.070",
    "ou_under": "0.833",
-   "ou_trend": "盘口2.25→2.5升盘"
+   "ou_trend": "较16:16未变"
   },
   {
    "match": "周六006",
@@ -57,15 +57,15 @@
    "euro_h": "2.320",
    "euro_d": "3.530",
    "euro_a": "3.230",
-   "euro_trend": "主胜↑平↑客胜↓",
+   "euro_trend": "较16:16未变",
    "asian_line": "主让0.25球",
    "asian_home": "1.000",
    "asian_away": "0.917",
-   "asian_trend": "下盘升水",
+   "asian_trend": "较16:16未变",
    "ou_line": "2.75球",
    "ou_over": "0.952",
    "ou_under": "0.952",
-   "ou_trend": "双边升水"
+   "ou_trend": "较16:16未变"
   },
   {
    "match": "周六007",
@@ -73,15 +73,15 @@
    "euro_h": "4.650",
    "euro_d": "4.210",
    "euro_a": "1.729",
-   "euro_trend": "主胜↑平↑客胜未变",
+   "euro_trend": "较16:16未变",
    "asian_line": "主受让0.75球",
    "asian_home": "0.990",
    "asian_away": "0.934",
-   "asian_trend": "双边升水",
+   "asian_trend": "较16:16未变",
    "ou_line": "3球",
    "ou_over": "0.925",
    "ou_under": "0.980",
-   "ou_trend": "双边升水"
+   "ou_trend": "较16:16未变"
   },
   {
    "match": "周六016",
@@ -89,15 +89,15 @@
    "euro_h": "6.530",
    "euro_d": "5.130",
    "euro_a": "1.462",
-   "euro_trend": "主胜↑↑平↑客胜↓↓",
+   "euro_trend": "较16:16未变",
    "asian_line": "主受让1.25球",
    "asian_home": "0.925",
    "asian_away": "1.000",
-   "asian_trend": "盘口受让1→1.25升盘",
+   "asian_trend": "较16:16未变",
    "ou_line": "3.25球",
    "ou_over": "0.854",
    "ou_under": "1.060",
-   "ou_trend": "大球降水小球升水"
+   "ou_trend": "较16:16未变"
   },
   {
    "match": "周六017",
@@ -105,15 +105,15 @@
    "euro_h": "3.660",
    "euro_d": "4.020",
    "euro_a": "1.980",
-   "euro_trend": "主胜↑平↑客胜↑",
+   "euro_trend": "较16:16未变",
    "asian_line": "主受让0.5球",
    "asian_home": "0.934",
    "asian_away": "0.990",
-   "asian_trend": "双边升水",
+   "asian_trend": "较16:16未变",
    "ou_line": "3球",
    "ou_over": "0.877",
    "ou_under": "1.030",
-   "ou_trend": "双边升水"
+   "ou_trend": "较16:16未变"
   }
  ]
 }
