@@ -1,6 +1,6 @@
 {
- "updated": "11:00",
- "source": "Pinnacle盘口(pinnapi.com 11:00北京时间快照,葡超agentbets.ai Pinnacle 10:00快照11:01复核;亚盘/大小球为港盘水位;竞彩在售6场;趋势较10:46,周日001主胜明显降水)",
+ "updated": "11:15",
+ "source": "Pinnacle盘口(pinnapi.com 11:15北京时间快照,葡超agentbets.ai Pinnacle 11:00北京时间快照;亚盘/大小球为港盘水位;竞彩在售6场;较11:00各场欧赔/亚盘/大小球均未变,004客队亚盘水位源站未给出填-)",
  "date": "2026-12-27",
  "matches": [
   {
@@ -9,15 +9,15 @@
    "euro_h": "2.020",
    "euro_d": "3.690",
    "euro_a": "3.760",
-   "euro_trend": "主胜↓平↑客胜↑(较10:46)",
+   "euro_trend": "较11:00未变",
    "asian_line": "主让0.5球",
    "asian_home": "1.030",
    "asian_away": "0.885",
-   "asian_trend": "主队降水/客队升水(较10:46)",
+   "asian_trend": "较11:00未变",
    "ou_line": "2.5球",
    "ou_over": "0.862",
    "ou_under": "1.040",
-   "ou_trend": "大球未变/小球升水(较10:46)"
+   "ou_trend": "较11:00未变"
   },
   {
    "match": "周日002",
@@ -25,15 +25,15 @@
    "euro_h": "1.833",
    "euro_d": "4.450",
    "euro_a": "3.800",
-   "euro_trend": "较10:46未变",
+   "euro_trend": "较11:00未变",
    "asian_line": "主让0.75球",
    "asian_home": "1.060",
    "asian_away": "0.855",
-   "asian_trend": "较10:46未变",
+   "asian_trend": "较11:00未变",
    "ou_line": "3.25球",
    "ou_over": "0.935",
    "ou_under": "0.952",
-   "ou_trend": "较10:46未变"
+   "ou_trend": "较11:00未变"
   },
   {
    "match": "周日003",
@@ -41,15 +41,15 @@
    "euro_h": "4.780",
    "euro_d": "4.360",
    "euro_a": "1.680",
-   "euro_trend": "较10:46未变",
+   "euro_trend": "较11:00未变",
    "asian_line": "主受让0.75球",
    "asian_home": "1.040",
    "asian_away": "0.870",
-   "asian_trend": "较10:46未变",
+   "asian_trend": "较11:00未变",
    "ou_line": "3球",
    "ou_over": "0.990",
    "ou_under": "0.901",
-   "ou_trend": "较10:46未变"
+   "ou_trend": "较11:00未变"
   },
   {
    "match": "周日004",
@@ -57,15 +57,15 @@
    "euro_h": "1.917",
    "euro_d": "3.580",
    "euro_a": "4.230",
-   "euro_trend": "较10:46未变",
+   "euro_trend": "较11:00未变",
    "asian_line": "主让0.5球",
    "asian_home": "0.917",
-   "asian_away": "0.971",
-   "asian_trend": "较10:46未变",
+   "asian_away": "-",
+   "asian_trend": "较11:00未变(客水源站未给出)",
    "ou_line": "2.25球",
    "ou_over": "0.862",
    "ou_under": "1.010",
-   "ou_trend": "较10:46未变"
+   "ou_trend": "较11:00未变"
   },
   {
    "match": "周日005",
@@ -73,15 +73,15 @@
    "euro_h": "2.110",
    "euro_d": "3.780",
    "euro_a": "3.410",
-   "euro_trend": "较10:46未变",
+   "euro_trend": "较11:00未变",
    "asian_line": "主让0.25球",
    "asian_home": "0.840",
    "asian_away": "1.060",
-   "asian_trend": "较10:46未变",
+   "asian_trend": "较11:00未变",
    "ou_line": "3球",
    "ou_over": "0.990",
    "ou_under": "0.893",
-   "ou_trend": "较10:46未变"
+   "ou_trend": "较11:00未变"
   },
   {
    "match": "周日006",
@@ -89,15 +89,15 @@
    "euro_h": "8.220",
    "euro_d": "5.120",
    "euro_a": "1.392",
-   "euro_trend": "较10:46未变",
+   "euro_trend": "较11:00未变",
    "asian_line": "主受让1.25球",
    "asian_home": "1.050",
    "asian_away": "0.862",
-   "asian_trend": "较10:46未变",
+   "asian_trend": "较11:00未变",
    "ou_line": "3球",
    "ou_over": "1.030",
    "ou_under": "0.862",
-   "ou_trend": "较10:46未变"
+   "ou_trend": "较11:00未变"
   }
  ]
 }
