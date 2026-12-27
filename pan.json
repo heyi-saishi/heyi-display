@@ -1,1 +1,87 @@
-{"date":"2026-12-27","matches":[{"asian_away":"0.952","asian_home":"0.952","asian_line":"主让0.75球","asian_trend":"上盘降水","euro_a":"4.170","euro_d":"4.430","euro_h":"1.763","euro_trend":"主胜↓客胜↑","match":"周日002","ou_line":"3.25球","ou_over":"0.901","ou_trend":"大球微降水","ou_under":"0.990","teams":"阿德莱德联 vs 中央海岸水手 (12-27 17:00)"},{"asian_away":"0.840","asian_home":"1.100","asian_line":"主受让0.75球","asian_trend":"上盘升水","euro_a":"1.662","euro_d":"4.230","euro_h":"5.190","euro_trend":"主胜↓客胜↑微","match":"周日003","ou_line":"2.75球","ou_over":"0.862","ou_trend":"大球升水微","ou_under":"1.050","teams":"考文垂 vs 切尔西 (12-27 22:00)"},{"asian_away":"-","asian_home":"0.909","asian_line":"主让0.5球","asian_trend":"上盘升水","euro_a":"4.400","euro_d":"3.570","euro_h":"1.909","euro_trend":"主胜↑客胜↓","match":"周日004","ou_line":"2.25球","ou_over":"0.917","ou_trend":"大球升水微","ou_under":"0.971","teams":"圣克拉拉 vs 阿马多拉 (12-27 23:30)"},{"asian_away":"0.840","asian_home":"1.100","asian_line":"主让0.5球","asian_trend":"上盘升水","euro_a":"3.560","euro_d":"3.740","euro_h":"2.100","euro_trend":"主胜↑微客胜↑微","match":"周日005","ou_line":"3球","ou_over":"1.070","ou_trend":"大球升水微","ou_under":"0.847","teams":"曼彻斯特联 vs 诺丁汉森林 (12-28 00:30)"},{"asian_away":"0.893","asian_home":"1.040","asian_line":"主受让1.25球","asian_trend":"上盘降水","euro_a":"1.395","euro_d":"5.050","euro_h":"8.520","euro_trend":"客胜↓主胜↑","match":"周日006","ou_line":"3球","ou_over":"1.030","ou_trend":"小球升水微","ou_under":"0.877","teams":"水晶宫 vs 阿森纳 (12-28 03:00)"}],"source":"Pinnacle盘口(pinnapi.com足球页08:25 UTC/16:25北京时间快照;葡超004为agentbets.ai Pinnacle 08:00 UTC/16:00北京时间快照,客队亚盘水位源站未列填-;亚盘/大小球为港盘水位;竞彩在售5场,周日001已开赛剔除;趋势为较16:01版变化)","updated":"16:27"}
+{
+ "date": "2026-12-27",
+ "matches": [
+  {
+   "asian_away": "0.990",
+   "asian_home": "0.917",
+   "asian_line": "主让0.75球",
+   "asian_trend": "上盘降水/下盘升水(较16:27)",
+   "euro_a": "4.310",
+   "euro_d": "4.490",
+   "euro_h": "1.730",
+   "euro_trend": "主胜↓平↑客胜↑(较16:27)",
+   "match": "周日002",
+   "ou_line": "3.25球",
+   "ou_over": "0.893",
+   "ou_trend": "大球降水/小球升水(较16:27)",
+   "ou_under": "1.000",
+   "teams": "阿德莱德联 vs 中央海岸水手 (12-27 17:00)"
+  },
+  {
+   "asian_away": "0.840",
+   "asian_home": "1.100",
+   "asian_line": "主受让0.75球",
+   "asian_trend": "较16:27未变",
+   "euro_a": "1.658",
+   "euro_d": "4.240",
+   "euro_h": "5.210",
+   "euro_trend": "主胜↑平↑客胜↓微(较16:27)",
+   "match": "周日003",
+   "ou_line": "2.75球",
+   "ou_over": "0.862",
+   "ou_trend": "较16:27未变",
+   "ou_under": "1.050",
+   "teams": "考文垂 vs 切尔西 (12-27 22:00)"
+  },
+  {
+   "asian_away": "-",
+   "asian_home": "0.909",
+   "asian_line": "主让0.5球",
+   "asian_trend": "较16:27未变",
+   "euro_a": "4.400",
+   "euro_d": "3.570",
+   "euro_h": "1.909",
+   "euro_trend": "较16:27未变(源16:00快照)",
+   "match": "周日004",
+   "ou_line": "2.25球",
+   "ou_over": "0.917",
+   "ou_trend": "较16:27未变",
+   "ou_under": "0.971",
+   "teams": "圣克拉拉 vs 阿马多拉 (12-27 23:30)"
+  },
+  {
+   "asian_away": "0.840",
+   "asian_home": "1.100",
+   "asian_line": "主让0.5球",
+   "asian_trend": "较16:27未变",
+   "euro_a": "3.560",
+   "euro_d": "3.740",
+   "euro_h": "2.100",
+   "euro_trend": "较16:27未变",
+   "match": "周日005",
+   "ou_line": "3球",
+   "ou_over": "1.070",
+   "ou_trend": "较16:27未变",
+   "ou_under": "0.847",
+   "teams": "曼彻斯特联 vs 诺丁汉森林 (12-28 00:30)"
+  },
+  {
+   "asian_away": "0.893",
+   "asian_home": "1.040",
+   "asian_line": "主受让1.25球",
+   "asian_trend": "较16:27未变",
+   "euro_a": "1.395",
+   "euro_d": "5.050",
+   "euro_h": "8.520",
+   "euro_trend": "较16:27未变",
+   "match": "周日006",
+   "ou_line": "3球",
+   "ou_over": "1.030",
+   "ou_trend": "较16:27未变",
+   "ou_under": "0.877",
+   "teams": "水晶宫 vs 阿森纳 (12-28 03:00)"
+  }
+ ],
+ "source": "Pinnacle盘口(pinnapi.com足球页08:32 UTC/16:32北京时间快照;葡超004为agentbets.ai Pinnacle 08:00 UTC/16:00北京时间快照,客队亚盘水位源站未列填-;亚盘/大小球为港盘水位;竞彩在售5场,周日001已开赛剔除;趋势为较16:27版变化)",
+ "updated": "16:32"
+}
