@@ -1,23 +1,23 @@
 {
- "updated": "14:15",
- "source": "Pinnacle盘口(pinnapi.com 14:15北京时间快照;葡超agentbets.ai Pinnacle 14:00北京时间快照,客队亚盘水位源站未列填-;亚盘/大小球为港盘水位;竞彩在售6场;趋势为较14:02版变化)",
+ "updated": "14:30",
+ "source": "Pinnacle盘口(pinnapi.com 14:30北京时间快照;葡超agentbets.ai Pinnacle 14:00北京时间快照,客队亚盘水位源站未列填-;亚盘/大小球为港盘水位;竞彩在售6场;趋势为较14:15版变化)",
  "date": "2026-12-27",
  "matches": [
   {
    "match": "周日001",
    "teams": "墨尔本城 vs 奥克兰FC (12-27 15:00)",
-   "euro_h": "1.980",
-   "euro_d": "3.760",
-   "euro_a": "3.850",
-   "euro_trend": "主2.030→1.980/平3.730→3.760/客3.710→3.850",
-   "asian_line": "主让0.5球",
-   "asian_home": "0.980",
-   "asian_away": "0.926",
-   "asian_trend": "上盘降水1.030→0.980/下盘升水0.877→0.926",
+   "euro_h": "1.741",
+   "euro_d": "3.930",
+   "euro_a": "4.880",
+   "euro_trend": "主1.980→1.741/平3.760→3.930/客3.850→4.880",
+   "asian_line": "主让0.75球",
+   "asian_home": "0.962",
+   "asian_away": "0.943",
+   "asian_trend": "盘口主让0.5球→主让0.75球",
    "ou_line": "2.75球",
-   "ou_over": "1.040",
-   "ou_under": "0.855",
-   "ou_trend": "较14:02未变"
+   "ou_over": "0.980",
+   "ou_under": "0.909",
+   "ou_trend": "大球降水1.040→0.980/小球升水0.855→0.909"
   },
   {
    "match": "周日002",
@@ -25,15 +25,15 @@
    "euro_h": "1.725",
    "euro_d": "4.550",
    "euro_a": "4.280",
-   "euro_trend": "主客未变/平4.540→4.550",
+   "euro_trend": "较14:15未变",
    "asian_line": "主让0.75球",
    "asian_home": "0.909",
    "asian_away": "1.000",
-   "asian_trend": "较14:02未变",
+   "asian_trend": "较14:15未变",
    "ou_line": "3.25球",
-   "ou_over": "0.917",
-   "ou_under": "0.971",
-   "ou_trend": "较14:02未变"
+   "ou_over": "0.909",
+   "ou_under": "0.980",
+   "ou_trend": "大球降水0.917→0.909/小球升水0.971→0.980"
   },
   {
    "match": "周日003",
@@ -41,15 +41,15 @@
    "euro_h": "5.300",
    "euro_d": "4.150",
    "euro_a": "1.654",
-   "euro_trend": "较14:02未变",
+   "euro_trend": "较14:15未变",
    "asian_line": "主受让0.75球",
    "asian_home": "1.090",
    "asian_away": "0.833",
-   "asian_trend": "较14:02未变",
+   "asian_trend": "较14:15未变",
    "ou_line": "2.75球",
    "ou_over": "0.943",
    "ou_under": "0.943",
-   "ou_trend": "较14:02未变"
+   "ou_trend": "较14:15未变"
   },
   {
    "match": "周日004",
@@ -57,31 +57,31 @@
    "euro_h": "1.877",
    "euro_d": "3.630",
    "euro_a": "4.480",
-   "euro_trend": "较14:02未变(葡超14:00快照)",
+   "euro_trend": "较14:15未变",
    "asian_line": "主让0.5球",
    "asian_home": "0.877",
    "asian_away": "-",
-   "asian_trend": "较14:02未变(葡超14:00快照)",
+   "asian_trend": "较14:15未变",
    "ou_line": "2.25球",
    "ou_over": "0.870",
    "ou_under": "1.030",
-   "ou_trend": "较14:02未变(葡超14:00快照)"
+   "ou_trend": "较14:15未变"
   },
   {
    "match": "周日005",
    "teams": "曼彻斯特联 vs 诺丁汉森林 (12-28 00:30)",
-   "euro_h": "2.120",
-   "euro_d": "3.760",
-   "euro_a": "3.410",
-   "euro_trend": "较14:02未变",
-   "asian_line": "主让0.25球",
-   "asian_home": "0.840",
-   "asian_away": "1.060",
-   "asian_trend": "较14:02未变",
+   "euro_h": "2.080",
+   "euro_d": "3.790",
+   "euro_a": "3.500",
+   "euro_trend": "主2.120→2.080/平3.760→3.790/客3.410→3.500",
+   "asian_line": "主让0.5球",
+   "asian_home": "1.080",
+   "asian_away": "0.840",
+   "asian_trend": "盘口主让0.25球→主让0.5球",
    "ou_line": "3球",
-   "ou_over": "0.943",
-   "ou_under": "0.943",
-   "ou_trend": "较14:02未变"
+   "ou_over": "0.935",
+   "ou_under": "0.952",
+   "ou_trend": "大球降水0.943→0.935/小球升水0.943→0.952"
   },
   {
    "match": "周日006",
@@ -89,15 +89,15 @@
    "euro_h": "8.190",
    "euro_d": "4.950",
    "euro_a": "1.407",
-   "euro_trend": "主8.220→8.190/平4.960→4.950/客1.405→1.407",
+   "euro_trend": "较14:15未变",
    "asian_line": "主受让1.25球",
    "asian_home": "1.000",
    "asian_away": "0.909",
-   "asian_trend": "较14:02未变",
+   "asian_trend": "较14:15未变",
    "ou_line": "3球",
    "ou_over": "1.030",
    "ou_under": "0.862",
-   "ou_trend": "大球未变/小球降水0.870→0.862"
+   "ou_trend": "较14:15未变"
   }
  ]
 }
