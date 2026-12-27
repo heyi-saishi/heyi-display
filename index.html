@@ -182,9 +182,22 @@ async function load(silent){
  if(tab==='rs'){renderResults(seq);return}
  const j=await getJSON(API[tab]);
  if(seq!==loadSeq||tab!==cur)return;
- if(!j){if(!silent)document.getElementById('list').textContent='数据连接失败，请稍后刷新';return}
+ if(!j){if(!silent)await fallbackOdds(tab,seq);return}
  renderOdds(j);
 }
+async function fallbackOdds(tab,seq){
+ // 官方接口567/连接失败兜底(2026-12-27 11:00查漏发现足球篮球tab全空白):显示已核实场次,赔率不编造以终端为准
+ let j=null;try{const r=await fetch('recommend.json?t='+Date.now());if(r.ok)j=await r.json()}catch(e){}
+ if(seq!==loadSeq||tab!==cur)return;
+ const ms=(j&&j.matches)||[];
+ const num=m=>{const x=String(m.match||'').match(/(\d+)\s*$/);return x?parseInt(x[1],10):0};
+ const list=ms.filter(m=>tab==='bb'?num(m)>=300:num(m)<300);
+ let h='<div class="pool">⚠️ 官方赔率接口连接失败，以下为已核实场次兜底，实时赔率以店内终端为准</div>';
+ if(list.length){for(const m of list){h+='<div class="match"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div><div class="meta">'+esc(m.time||'')+(m.plays&&m.plays[0]?' · '+esc(m.plays[0][0])+' '+esc(m.plays[0][1]):'')+'</div></div>'}}
+ else h+='<div class="match"><div class="meta">'+(tab==='bb'?'篮球场次官方接口未直核，暂不显示未核实编号/队名，请以店内终端为准。':'今日足球场次发布中，请以店内终端为准。')+'</div></div>';
+ document.getElementById('list').innerHTML=h;
+}
+
 function odd(m,pool,label,v){v=parseFloat(v);if(!isFinite(v)||v<=1)return'';v=v.toFixed(2);const id=m.matchNumStr+pool+' · '+label;
  const q=x=>String(x).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
  const pv=prevOdds[id];let arrow='';if(pv!==undefined&&+v>+pv)arrow=' <span style="color:#ff5252">↑</span>';else if(pv!==undefined&&+v<+pv)arrow=' <span style="color:#00e68c">↓</span>';prevOdds[id]=v;
