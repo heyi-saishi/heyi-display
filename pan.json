@@ -1,39 +1,39 @@
 {
- "updated": "12:30",
- "source": "Pinnacle盘口(pinnapi.com 12:30北京时间快照;葡超agentbets.ai Pinnacle 11:00北京时间快照,004客队亚盘水位本次补源;亚盘/大小球为港盘水位;竞彩在售6场;趋势为较12:15版变化)",
+ "updated": "12:48",
+ "source": "Pinnacle盘口(pinnapi.com 12:48北京时间快照;葡超agentbets.ai Pinnacle 12:00北京时间快照;亚盘/大小球为港盘水位;竞彩在售6场;趋势为较12:30版变化)",
  "date": "2026-12-27",
  "matches": [
   {
    "match": "周日001",
    "teams": "墨尔本城 vs 奥克兰FC (12-27 15:00)",
    "euro_h": "2.030",
-   "euro_d": "3.690",
-   "euro_a": "3.720",
-   "euro_trend": "客胜微降3.73→3.72",
+   "euro_d": "3.700",
+   "euro_a": "3.730",
+   "euro_trend": "平升3.69→3.70/客升3.72→3.73",
    "asian_line": "主让0.5球",
-   "asian_home": "1.040",
-   "asian_away": "0.870",
-   "asian_trend": "下盘降水0.877→0.870",
+   "asian_home": "1.030",
+   "asian_away": "0.877",
+   "asian_trend": "上盘降水1.040→1.030/下盘升水0.870→0.877",
    "ou_line": "2.5球",
    "ou_over": "0.847",
    "ou_under": "1.050",
-   "ou_trend": "大球降水0.855→0.847"
+   "ou_trend": "较12:30未变"
   },
   {
    "match": "周日002",
    "teams": "阿德莱德联 vs 中央海岸水手 (12-27 17:00)",
-   "euro_h": "1.719",
-   "euro_d": "4.550",
-   "euro_a": "4.320",
-   "euro_trend": "主胜大降1.84→1.719",
+   "euro_h": "1.714",
+   "euro_d": "4.570",
+   "euro_a": "4.340",
+   "euro_trend": "主降1.719→1.714/平升4.55→4.57/客升4.32→4.34",
    "asian_line": "主让0.75球",
-   "asian_home": "0.901",
-   "asian_away": "1.010",
-   "asian_trend": "上盘大降水1.060→0.901",
+   "asian_home": "0.893",
+   "asian_away": "1.020",
+   "asian_trend": "上盘降水0.901→0.893/下盘升水1.010→1.020",
    "ou_line": "3.25球",
    "ou_over": "0.917",
    "ou_under": "0.971",
-   "ou_trend": "大球降水0.935→0.917"
+   "ou_trend": "较12:30未变"
   },
   {
    "match": "周日003",
@@ -41,31 +41,31 @@
    "euro_h": "4.790",
    "euro_d": "4.360",
    "euro_a": "1.680",
-   "euro_trend": "主胜微升4.78→4.79",
+   "euro_trend": "较12:30未变",
    "asian_line": "主受让0.75球",
    "asian_home": "1.050",
    "asian_away": "0.862",
-   "asian_trend": "上盘升水1.040→1.050",
+   "asian_trend": "较12:30未变",
    "ou_line": "3球",
    "ou_over": "0.980",
    "ou_under": "0.909",
-   "ou_trend": "大球降水0.990→0.980"
+   "ou_trend": "较12:30未变"
   },
   {
    "match": "周日004",
    "teams": "圣克拉拉 vs 阿马多拉 (12-27 23:30)",
-   "euro_h": "1.917",
-   "euro_d": "3.580",
-   "euro_a": "4.230",
-   "euro_trend": "较11:00快照未变",
+   "euro_h": "1.909",
+   "euro_d": "3.590",
+   "euro_a": "4.350",
+   "euro_trend": "主降1.917→1.909/平升3.58→3.59/客升4.23→4.35",
    "asian_line": "主让0.5球",
    "asian_home": "0.917",
-   "asian_away": "0.971",
-   "asian_trend": "未变(客水本次补源)",
+   "asian_away": "0.990",
+   "asian_trend": "下盘升水0.971→0.990",
    "ou_line": "2.25球",
-   "ou_over": "0.862",
-   "ou_under": "1.010",
-   "ou_trend": "较11:00快照未变"
+   "ou_over": "0.877",
+   "ou_under": "1.020",
+   "ou_trend": "大球升水0.862→0.877/小球升水1.010→1.020"
   },
   {
    "match": "周日005",
@@ -73,15 +73,15 @@
    "euro_h": "2.110",
    "euro_d": "3.770",
    "euro_a": "3.410",
-   "euro_trend": "平局微降3.78→3.77",
+   "euro_trend": "较12:30未变",
    "asian_line": "主让0.25球",
    "asian_home": "0.840",
    "asian_away": "1.060",
-   "asian_trend": "较12:15未变",
+   "asian_trend": "较12:30未变",
    "ou_line": "3球",
    "ou_over": "1.000",
    "ou_under": "0.893",
-   "ou_trend": "大球升水0.990→1.000"
+   "ou_trend": "较12:30未变"
   },
   {
    "match": "周日006",
@@ -89,15 +89,15 @@
    "euro_h": "8.200",
    "euro_d": "5.070",
    "euro_a": "1.397",
-   "euro_trend": "主胜/平局降,客胜微升1.392→1.397",
+   "euro_trend": "较12:30未变",
    "asian_line": "主受让1.25球",
    "asian_home": "1.030",
    "asian_away": "0.877",
-   "asian_trend": "上盘降水1.050→1.030",
+   "asian_trend": "较12:30未变",
    "ou_line": "3球",
    "ou_over": "1.070",
    "ou_under": "0.833",
-   "ou_trend": "大球升水1.030→1.070"
+   "ou_trend": "较12:30未变"
   }
  ]
 }
