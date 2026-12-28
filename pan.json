@@ -1,23 +1,23 @@
 {
- "updated": "09:17",
- "source": "Pinnacle盘口(agentbets.ai 12-28 09:00北京时间快照;亚盘/大小球为港盘水位;竞彩在售4场;001趋势较05:00版,002-004欧赔/大小球较初盘或07:00版)",
+ "updated": "09:32",
+ "source": "Pinnacle盘口(001 pinnfeed.io 12-28 09:30北京时间;002-004 agentbets.ai 12-28 09:00北京时间快照复核未变;亚盘/大小球为港盘水位;竞彩在售4场;趋势较09:17版)",
  "date": "2026-12-28",
  "matches": [
   {
    "match": "周一001",
    "teams": "悉尼FC vs 麦克阿瑟FC (12-28 16:00)",
-   "euro_h": "1.885",
-   "euro_d": "3.880",
-   "euro_a": "4.080",
-   "euro_trend": "主胜↓平↑客胜↑(较05:00)",
+   "euro_h": "1.877",
+   "euro_d": "3.900",
+   "euro_a": "4.100",
+   "euro_trend": "主胜↓平↑客胜↑(较09:17)",
    "asian_line": "主让0.5球",
-   "asian_home": "0.893",
-   "asian_away": "1.020",
-   "asian_trend": "主队降水(较05:00)",
+   "asian_home": "0.885",
+   "asian_away": "1.030",
+   "asian_trend": "主队降水(较09:17)",
    "ou_line": "2.75球",
    "ou_over": "0.935",
    "ou_under": "0.952",
-   "ou_trend": "大球降水/小球升水(较05:00)"
+   "ou_trend": "未变(较09:17)"
   },
   {
    "match": "周一002",
@@ -25,15 +25,15 @@
    "euro_h": "5.030",
    "euro_d": "3.860",
    "euro_a": "1.719",
-   "euro_trend": "主胜↓客胜↑(较初盘)",
+   "euro_trend": "未变(较09:17)",
    "asian_line": "主受让0.75球",
    "asian_home": "0.943",
    "asian_away": "0.943",
-   "asian_trend": "较07:00未变",
+   "asian_trend": "未变(较09:17)",
    "ou_line": "2.5球",
    "ou_over": "0.893",
    "ou_under": "0.971",
-   "ou_trend": "盘口未变(较初盘)"
+   "ou_trend": "未变(较09:17)"
   },
   {
    "match": "周一003",
@@ -41,15 +41,15 @@
    "euro_h": "2.160",
    "euro_d": "3.340",
    "euro_a": "3.640",
-   "euro_trend": "主胜↑客胜↓(较初盘)",
+   "euro_trend": "未变(较09:17)",
    "asian_line": "主让0.25球",
    "asian_home": "0.855",
    "asian_away": "1.040",
-   "asian_trend": "较07:00未变",
+   "asian_trend": "未变(较09:17)",
    "ou_line": "2.25球",
    "ou_over": "0.885",
    "ou_under": "0.990",
-   "ou_trend": "盘口2.5球→2.25球(较初盘)"
+   "ou_trend": "未变(较09:17)"
   },
   {
    "match": "周一004",
@@ -57,15 +57,15 @@
    "euro_h": "1.104",
    "euro_d": "11.120",
    "euro_a": "22.450",
-   "euro_trend": "主胜↓客胜↑(较07:00)",
+   "euro_trend": "未变(较09:17)",
    "asian_line": "主让2.5球",
    "asian_home": "0.917",
    "asian_away": "0.952",
-   "asian_trend": "较07:00未变",
+   "asian_trend": "未变(较09:17)",
    "ou_line": "3.5球",
    "ou_over": "0.901",
    "ou_under": "0.952",
-   "ou_trend": "大球升水/小球降水(较07:00)"
+   "ou_trend": "未变(较09:17)"
   }
  ]
 }
