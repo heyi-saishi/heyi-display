@@ -1,6 +1,6 @@
 {
- "updated": "10:32",
- "source": "Pinnacle盘口(001 pinnfeed.io 12-28 10:15北京时间;002-004 agentbets.ai 12-28 10:00北京时间整点快照,10:31复核;亚盘/大小球为港盘水位;竞彩在售4场;趋势较10:16版)",
+ "updated": "10:45",
+ "source": "Pinnacle盘口(001 pinnfeed.io 12-28 10:44北京时间;002-004 agentbets.ai 12-28 10:00北京时间整点快照,10:45复核;亚盘/大小球为港盘水位;竞彩在售4场;趋势较10:32版)",
  "date": "2026-12-28",
  "matches": [
   {
@@ -9,15 +9,15 @@
    "euro_h": "1.885",
    "euro_d": "3.870",
    "euro_a": "4.120",
-   "euro_trend": "未变(较10:16)",
+   "euro_trend": "未变(较10:32)",
    "asian_line": "主让0.5球",
    "asian_home": "0.885",
    "asian_away": "1.020",
-   "asian_trend": "未变(较10:16)",
+   "asian_trend": "未变(较10:32)",
    "ou_line": "2.75球",
    "ou_over": "0.962",
    "ou_under": "0.926",
-   "ou_trend": "未变(较10:16)"
+   "ou_trend": "未变(较10:32)"
   },
   {
    "match": "周一002",
@@ -25,15 +25,15 @@
    "euro_h": "4.980",
    "euro_d": "3.870",
    "euro_a": "1.725",
-   "euro_trend": "主胜↓平↑客胜↑(较10:16)",
+   "euro_trend": "未变(较10:32)",
    "asian_line": "主受让0.75球",
    "asian_home": "0.943",
    "asian_away": "0.943",
-   "asian_trend": "未变(较10:16)",
+   "asian_trend": "未变(较10:32)",
    "ou_line": "2.5球",
    "ou_over": "0.862",
    "ou_under": "1.020",
-   "ou_trend": "大球降水/小球升水(较10:16)"
+   "ou_trend": "未变(较10:32)"
   },
   {
    "match": "周一003",
@@ -41,15 +41,15 @@
    "euro_h": "2.160",
    "euro_d": "3.340",
    "euro_a": "3.640",
-   "euro_trend": "未变(较10:16)",
+   "euro_trend": "未变(较10:32)",
    "asian_line": "主让0.25球",
    "asian_home": "0.855",
    "asian_away": "1.040",
-   "asian_trend": "未变(较10:16)",
+   "asian_trend": "未变(较10:32)",
    "ou_line": "2.25球",
    "ou_over": "0.885",
    "ou_under": "0.990",
-   "ou_trend": "未变(较10:16)"
+   "ou_trend": "未变(较10:32)"
   },
   {
    "match": "周一004",
@@ -57,15 +57,15 @@
    "euro_h": "1.104",
    "euro_d": "11.120",
    "euro_a": "22.450",
-   "euro_trend": "未变(较10:16)",
+   "euro_trend": "未变(较10:32)",
    "asian_line": "主让2.5球",
    "asian_home": "0.917",
    "asian_away": "0.952",
-   "asian_trend": "未变(较10:16)",
+   "asian_trend": "未变(较10:32)",
    "ou_line": "3.5球",
    "ou_over": "0.901",
    "ou_under": "0.952",
-   "ou_trend": "未变(较10:16)"
+   "ou_trend": "未变(较10:32)"
   }
  ]
 }
