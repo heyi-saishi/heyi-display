@@ -41,10 +41,18 @@ fetch('recommend.json?t='+Date.now()).then(function(r){return r.ok?r.json():null
  h+='<div class="pool">⚽ 足球推荐（'+fb.length+'场）</div>';
  if(!fb.length)h+='<div class="card">今日暂无足球推荐。</div>';
  fb.forEach(function(m){
-  h+='<div class="card gold"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div><div class="meta">'+esc(m.time||'')+'</div>'
+  h+='<div class="card gold"><div class="teams">'+esc(m.match)+' '+esc(m.teams)+'</div><div class="meta">'+esc(m.time||'')+(m.euro_ref?' · '+esc(m.euro_ref):'')+'</div>'
   +'<table><tr><th>玩法</th><th>推荐</th><th>信心</th></tr>';
-  (m.plays||[]).forEach(function(p){h+='<tr><td>'+esc(p[0])+'</td><td class="pick">'+esc(p[1])+'</td><td>'+esc(p[2]||'-')+'</td></tr>'});
-  h+='</table></div>';
+  if(Array.isArray(m.plays)){
+   m.plays.forEach(function(p){h+='<tr><td>'+esc(p[0])+'</td><td class="pick">'+esc(p[1])+'</td><td>'+esc(p[2]||'-')+'</td></tr>'});
+  }else{
+   if(m.pick)h+='<tr><td>胜平负方向</td><td class="pick">'+esc(m.pick)+'</td><td>-</td></tr>';
+   if(m.plays)h+='<tr><td>各玩法</td><td class="pick">'+esc(m.plays)+'</td><td>-</td></tr>';
+  }
+  h+='</table>';
+  if(m.reason)h+='<div class="meta">依据：'+esc(m.reason)+'</div>';
+  if(m.risk)h+='<div class="meta">'+esc(m.risk)+'</div>';
+  h+='</div>';
  });
  var combos=(j.combos||[]).filter(function(c){return String(c[0]).indexOf('篮球')<0});
  if(combos.length){
